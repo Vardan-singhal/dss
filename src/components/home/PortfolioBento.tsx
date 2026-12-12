@@ -70,16 +70,16 @@ function SculptedTile({
           <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-ocean/10 text-royal">
             <Icon className="size-7" strokeWidth={1.5} aria-hidden="true" />
           </span>
-          <span className="border-l border-ocean/50 py-1 pl-3.5 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-royal">
+          <span className="border-l border-ocean/50 py-1 pl-3.5 font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-royal">
             {num} &middot; {count} listed
           </span>
         </div>
         <h3 className="text-product text-navy transition-colors duration-300 group-hover:text-royal">
           {category.name}
         </h3>
-        <p className="mt-2 text-[14.5px] leading-snug text-body">{oneLine[category.slug]}</p>
+        <p className="mt-2 text-[clamp(13px,0.95vw,15px)] leading-[1.35] text-body">{oneLine[category.slug]}</p>
         <MagneticOrb strength={0.2} className="mt-5 max-w-full">
-          <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-navy px-3 py-2.5 sm:gap-2.5 sm:px-4 font-display text-[13px] font-bold text-white shadow-[0_14px_28px_-12px_rgba(16,8,120,0.6)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:gap-3.5 group-hover:bg-brand">
+          <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-navy px-3 py-2.5 sm:gap-2.5 sm:px-4 font-sans text-[13px] font-bold text-white shadow-[0_14px_28px_-12px_rgba(16,8,120,0.6)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:gap-3.5 group-hover:bg-brand">
             Explore Products
             <ArrowUpRight className="size-4 shrink-0 text-cyan transition-all duration-500 group-hover:rotate-45 group-hover:text-white" aria-hidden="true" />
           </span>
@@ -120,7 +120,7 @@ export function PortfolioBento() {
             }
           />
           <Reveal delay={0.18} className="max-w-md lg:pb-1">
-            <p className="text-[15.5px] leading-relaxed text-body">
+            <p className="text-lead text-body">
               Five architectural lighting families, each with its own series and catalogue configurations. Select a
               category silhouette to explore models.
             </p>

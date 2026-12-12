@@ -77,7 +77,7 @@ export function IndustryShowcase() {
             }
           />
           <Reveal delay={0.18} className="max-w-sm lg:pb-1">
-            <p className="text-[15px] leading-relaxed text-body">
+            <p className="text-lead text-body">
               Expand any arched application panel to inspect real-world environments served by our fixture portfolio.
             </p>
           </Reveal>
@@ -135,7 +135,7 @@ export function IndustryShowcase() {
                 {/* Top circular index dome */}
                 <div className="absolute left-1/2 top-6 z-10 -translate-x-1/2">
                   <span
-                    className={`inline-flex size-10 items-center justify-center rounded-full font-mono text-[11px] font-medium transition-all duration-500 ${
+                    className={`inline-flex size-10 items-center justify-center rounded-full font-sans text-[11px] font-bold tabular-nums transition-all duration-500 ${
                       isOpen
                         ? "bg-cyan text-navy opacity-0 scale-75"
                         : "border border-white/25 bg-navy/55 text-white backdrop-blur-sm group-hover:border-cyan group-hover:text-cyan"
@@ -167,12 +167,12 @@ export function IndustryShowcase() {
                       transition={{ duration: 0.48, delay: 0.14, ease: PRECISE_EASE }}
                       className="absolute inset-x-6 bottom-6 z-10 pr-24"
                     >
-                      <span className="inline-flex items-center gap-2 rounded-full border border-cyan/40 bg-navy/65 px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-cyan backdrop-blur-md">
+                      <span className="inline-flex items-center gap-2 rounded-full border border-cyan/40 bg-navy/65 px-3.5 py-1 font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-cyan backdrop-blur-md">
                         {String(index + 1).padStart(2, "0")} · {app.family}
                       </span>
                       <div className="mt-3 max-w-lg rounded-[30px] border border-white/15 bg-deep/68 p-6 backdrop-blur-md">
                         <h3 className="text-h3 !text-white">{app.name}</h3>
-                        <p className="mt-2.5 text-[15px] leading-relaxed text-white/82">{app.description}</p>
+                        <p className="mt-2.5 text-[clamp(14px,1.05vw,17px)] leading-[1.45] text-white/82">{app.description}</p>
                       </div>
                     </motion.div>
                   )}
@@ -212,7 +212,7 @@ export function IndustryShowcase() {
                   className="relative z-10 flex w-full items-center justify-between px-6 py-5 text-left"
                 >
                   <span className="flex items-center gap-4">
-                    <span className="inline-flex size-8 items-center justify-center rounded-full bg-white/15 font-mono text-[11px] text-cyan">
+                    <span className="inline-flex size-8 items-center justify-center rounded-full bg-white/15 font-sans text-[11px] font-bold tabular-nums text-cyan">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className="font-display text-[18px] font-bold">{app.name}</span>

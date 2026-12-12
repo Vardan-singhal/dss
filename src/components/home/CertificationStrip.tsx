@@ -85,13 +85,13 @@ export function CertificationStrip() {
                   >
                     <item.icon className="size-8" strokeWidth={1.55} aria-hidden="true" />
                   </span>
-                  <p className="mt-7 font-mono text-[11px] uppercase tracking-[0.16em] text-royal">{item.scope}</p>
-                  <h3 className="mt-2 font-display text-[28px] font-bold tracking-[-0.025em] text-navy">
+                  <p className="mt-7 font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-royal">{item.scope}</p>
+                  <h3 className="mt-2 text-h3 text-navy">
                     {item.name}
                   </h3>
-                  <p className="mt-3.5 max-w-[28ch] text-[15px] leading-relaxed text-body">{item.text}</p>
+                  <p className="mt-3.5 max-w-[28ch] text-[clamp(14px,1vw,16px)] leading-[1.45] text-body">{item.text}</p>
                   <span className="mt-auto pt-7">
-                    <span className="inline-flex rounded-full border border-line bg-mist px-4 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.13em] text-mute">
+                    <span className="inline-flex rounded-full border border-line bg-mist px-4 py-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-mute">
                       Verification pending
                     </span>
                   </span>

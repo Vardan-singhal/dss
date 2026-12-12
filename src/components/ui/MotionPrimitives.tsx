@@ -39,7 +39,7 @@ export function ScrollProgressRail() {
             className="absolute inset-0 origin-top rounded-full bg-gradient-to-b from-navy via-royal to-cyan"
           />
         </div>
-        <span className="font-mono text-[10px] font-medium tabular-nums text-navy">
+        <span className="font-sans text-[10.5px] font-bold tabular-nums text-navy">
           {String(percent).padStart(2, "0")}
         </span>
       </div>

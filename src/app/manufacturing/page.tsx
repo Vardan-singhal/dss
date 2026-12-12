@@ -122,10 +122,10 @@ export default function ManufacturingPage() {
               {allCapabilities.map((c, i) => (
                 <StaggerArcItem key={c} y={24}>
                   <div className="group flex h-full flex-col justify-between rounded-[30px] border border-white/12 bg-white/[0.045] p-6 transition-all duration-500 hover:-translate-y-1 hover:border-cyan/55 hover:bg-white/[0.09]">
-                    <span className="inline-flex size-9 items-center justify-center rounded-full bg-cyan/15 font-mono text-[11px] font-medium text-cyan transition-colors group-hover:bg-brand group-hover:text-white">
+                    <span className="inline-flex size-9 items-center justify-center rounded-full bg-cyan/15 font-sans text-[11px] font-bold tabular-nums text-cyan transition-colors group-hover:bg-brand group-hover:text-white">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <p className="mt-7 font-display text-[17px] font-bold leading-snug text-white">{c}</p>
+                    <p className="mt-7 font-display text-[clamp(16px,1.15vw,19px)] font-bold leading-snug text-white">{c}</p>
                   </div>
                 </StaggerArcItem>
               ))}
@@ -172,9 +172,9 @@ export default function ManufacturingPage() {
                     {group.items.map((item, i) => (
                       <li
                         key={item}
-                        className="flex items-center gap-4 rounded-full bg-mist/85 px-5 py-3.5 font-display text-[16px] font-bold text-navy"
+                        className="flex items-center gap-4 rounded-full bg-mist/85 px-5 py-3.5 font-display text-[clamp(15px,1.1vw,17px)] font-bold text-navy"
                       >
-                        <span className="inline-flex size-7 items-center justify-center rounded-full bg-white font-mono text-[11px] text-royal">
+                        <span className="inline-flex size-7 items-center justify-center rounded-full bg-white font-sans text-[11px] font-bold tabular-nums text-royal">
                           0{i + 1}
                         </span>
                         {item}
@@ -191,7 +191,7 @@ export default function ManufacturingPage() {
       <section className="container-dss pb-8">
         <Reveal className="shape-leaf-md flex flex-col items-start justify-between gap-8 bg-mist/90 p-9 sm:p-12 lg:flex-row lg:items-center">
           <div>
-            <p className="max-w-2xl font-display text-2xl font-bold leading-snug text-navy lg:text-3xl">
+            <p className="max-w-2xl font-display text-[clamp(22px,2vw,34px)] font-extrabold leading-[1.15] tracking-[-0.03em] text-navy">
               Discuss a precision die-casting or LED fixture manufacturing requirement.
             </p>
             <p className="mt-3 text-[12.5px] text-mute">

@@ -136,14 +136,14 @@ export function EnquiryForm({
         shape === "leaf" ? "shape-leaf-md" : "shape-leaf-md-flip"
       }`}
     >
-      <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-royal">
+      <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1 font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-royal">
         <span className="size-1.5 rounded-full bg-cyan" aria-hidden="true" />
         {enquiryType === "product" ? "Model Quotation" : "Corporate & OEM"}
       </span>
       <h2 id={`${id}-title`} className="mt-4 text-h3">
         {title}
       </h2>
-      <p className="mt-2.5 max-w-xl text-[15px] text-body">{description}</p>
+      <p className="mt-2.5 max-w-xl text-lead">{description}</p>
 
       <p className="mt-3 text-[13px] text-mute">
         This form is a preview only. To make an enquiry, call{" "}

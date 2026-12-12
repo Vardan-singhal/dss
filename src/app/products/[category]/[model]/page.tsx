@@ -111,7 +111,7 @@ export default async function ProductDetailPage({ params }: Params) {
                     }`}
                   >
                     <dt className="text-mute">{fact.label}</dt>
-                    <dd className="text-right font-mono text-[13.5px] font-medium text-navy">{fact.value}</dd>
+                    <dd className="text-right font-sans text-[13.5px] font-semibold tabular-nums text-navy">{fact.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -141,7 +141,7 @@ export default async function ProductDetailPage({ params }: Params) {
                 <h2 id="specs-title" className="mt-4 text-h3">
                   Catalogue data for {product.title}
                 </h2>
-                <p className="mt-3 text-[14.5px] text-body">
+                <p className="mt-3 text-[clamp(14px,1.02vw,16px)] leading-[1.45] text-body">
                   Only catalogue-verified fields are displayed. Unavailable fields are omitted rather than estimated.
                 </p>
               </div>
@@ -154,7 +154,7 @@ export default async function ProductDetailPage({ params }: Params) {
                         <th scope="row" className="w-1/2 rounded-l-full py-4 pl-6 pr-4 font-medium text-navy">
                           {fact.label}
                         </th>
-                        <td className="rounded-r-full py-4 pl-4 pr-6 font-mono text-[13.5px] text-body">
+                        <td className="rounded-r-full py-4 pl-4 pr-6 font-sans text-[14px] font-medium tabular-nums text-body">
                           {fact.value}
                         </td>
                       </tr>

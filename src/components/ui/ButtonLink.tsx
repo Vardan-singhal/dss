@@ -6,7 +6,7 @@ export type ButtonVariant = "primary" | "gradient" | "secondary" | "ghost" | "li
 export type ButtonSize = "md" | "sm";
 
 const base =
-  "group/btn relative isolate inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full whitespace-nowrap font-display font-semibold tracking-[-0.005em] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] disabled:pointer-events-none disabled:opacity-55";
+  "group/btn relative isolate inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full whitespace-nowrap font-sans font-bold tracking-[-0.005em] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97] disabled:pointer-events-none disabled:opacity-55";
 
 const sizes: Record<ButtonSize, string> = {
   md: "h-[52px] px-7 text-[15px]",

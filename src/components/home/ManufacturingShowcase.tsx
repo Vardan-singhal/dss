@@ -128,7 +128,7 @@ export function ManufacturingShowcase() {
                 >
                   <ArrowLeft className="size-4" aria-hidden="true" />
                 </button>
-                <span className="px-2 font-mono text-[12px] tabular-nums text-cyan">
+                <span className="px-2 font-sans text-[12px] font-semibold tabular-nums text-cyan">
                   {String(active + 1).padStart(2, "0")}/{String(capabilities.length).padStart(2, "0")}
                 </span>
                 <button
@@ -175,17 +175,17 @@ export function ManufacturingShowcase() {
                           />
                         )}
                         <span
-                          className={`inline-flex size-7 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-medium transition-colors ${
+                          className={`inline-flex size-7 shrink-0 items-center justify-center rounded-full font-sans text-[11px] font-bold tabular-nums transition-colors ${
                             selected ? "bg-white/20 text-white" : "bg-white/[0.07] text-cyan/80"
                           }`}
                         >
                           {String(index + 1).padStart(2, "0")}
                         </span>
-                        <span className="whitespace-nowrap font-display text-[15.5px] font-semibold tracking-[-0.01em] lg:whitespace-normal">
+                        <span className="whitespace-nowrap font-display text-[clamp(15px,1.13vw,18px)] font-bold tracking-[-0.01em] lg:whitespace-normal">
                           {item.name}
                         </span>
                         <span
-                          className={`ml-auto hidden rounded-full px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] transition-opacity lg:inline-block ${
+                          className={`ml-auto hidden rounded-full px-2.5 py-0.5 font-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] transition-opacity lg:inline-block ${
                             selected ? "bg-white/15 text-white opacity-100" : "text-white/40 opacity-0"
                           }`}
                         >
@@ -235,12 +235,12 @@ export function ManufacturingShowcase() {
                         transition={{ duration: 0.42, ease: PRECISE_EASE }}
                         className="rounded-[28px] border border-white/15 bg-deep/72 p-6 backdrop-blur-md lg:p-7"
                       >
-                        <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-cyan">
+                        <div className="flex items-center gap-2 font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-cyan">
                           <Sparkles className="size-3.5" aria-hidden="true" />
                           {current.tag} · Stage {String(active + 1).padStart(2, "0")}
                         </div>
                         <h3 className="mt-2 text-h3 !text-white">{current.name}</h3>
-                        <p className="mt-2.5 max-w-[56ch] text-[15px] leading-relaxed text-white/80">
+                        <p className="mt-2.5 max-w-[56ch] text-[clamp(14px,1.05vw,17px)] leading-[1.45] text-white/80">
                           {current.description}
                         </p>
                       </motion.div>
@@ -250,7 +250,7 @@ export function ManufacturingShowcase() {
 
                 {/* Carved dark-navy concave notch top-left holding clean capability index */}
                 <NotchCorner corner="top-left" fill="#100878" fillet={24} className="hidden sm:block">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-cyan/30 bg-deep px-4 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-cyan">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-cyan/30 bg-deep px-4 py-1.5 font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-cyan">
                     In-House Unit
                   </span>
                 </NotchCorner>

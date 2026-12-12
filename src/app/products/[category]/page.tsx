@@ -78,7 +78,7 @@ export default async function CategoryPage({ params }: Params) {
               />
             </div>
             <NotchCorner corner="bottom-right" fill="#ffffff" fillet={24}>
-              <span className="inline-flex items-center gap-2 rounded-full bg-mist px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-navy">
+              <span className="inline-flex items-center gap-2 rounded-full bg-mist px-4 py-2 font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-navy">
                 <span className="size-1.5 rounded-full bg-cyan" aria-hidden="true" />
                 {items.length} listed
               </span>
@@ -103,7 +103,7 @@ export default async function CategoryPage({ params }: Params) {
                 <span className="inline-flex items-center gap-2 rounded-full border border-cyan/35 bg-white/[0.06] px-4 py-1.5 eyebrow !text-cyan">
                   Custom B2B Requirement
                 </span>
-                <p className="mt-5 max-w-2xl font-display text-2xl font-bold leading-snug lg:text-3xl">
+                <p className="mt-5 max-w-2xl font-display text-[clamp(22px,2vw,34px)] font-extrabold leading-[1.15] tracking-[-0.03em] !text-white">
                   Need a specific configuration for {category.name.toLowerCase()}? Connect with our team for official
                   catalogue specifications.
                 </p>

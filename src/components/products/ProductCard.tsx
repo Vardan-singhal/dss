@@ -60,7 +60,7 @@ export function ProductCard({
       </div>
 
       <div className="mt-5 flex flex-1 flex-col">
-        <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-mist px-3 py-1 font-mono text-[10.5px] font-medium uppercase tracking-[0.12em] text-royal">
+        <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-mist px-3 py-1 font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-royal">
           {product.seriesLabel}
         </span>
 
@@ -73,7 +73,7 @@ export function ProductCard({
         <dl className="mt-4 flex flex-col gap-1.5 text-[13.5px]">
           <div className="flex items-center justify-between gap-3 rounded-full bg-mist/70 px-4 py-1.5">
             <dt className="text-mute">Model</dt>
-            <dd className="font-mono text-[12.5px] font-medium text-navy">{product.model}</dd>
+            <dd className="font-sans text-[13px] font-semibold tabular-nums text-navy">{product.model}</dd>
           </div>
           <div className="flex items-center justify-between gap-3 rounded-full bg-mist/45 px-4 py-1.5">
             <dt className="text-mute">Suitable wattage</dt>

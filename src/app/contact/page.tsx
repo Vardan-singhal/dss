@@ -68,8 +68,8 @@ export default function ContactPage() {
             <span className="inline-flex size-12 items-center justify-center rounded-full bg-brand text-white">
               <MapPin className="size-5" aria-hidden="true" />
             </span>
-            <h2 className="mt-5 font-display text-[22px] font-bold text-navy">Company address</h2>
-            <p className="mt-3 text-[15.5px] leading-relaxed text-body">
+            <h2 className="mt-5 text-h3 text-navy">Company address</h2>
+            <p className="mt-3 text-[clamp(14px,1.02vw,16px)] leading-[1.5] text-body">
               {company.address.lines.map((line) => (
                 <span key={line} className="block">
                   {line}
@@ -83,10 +83,10 @@ export default function ContactPage() {
               <Phone className="size-5" aria-hidden="true" />
             </span>
             <div>
-              <h2 className="font-mono text-[11px] uppercase tracking-[0.14em] text-mute">Direct phone</h2>
+              <h2 className="font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-mute">Direct phone</h2>
               <a
                 href={company.phone.href}
-                className="mt-0.5 block font-display text-[20px] font-bold text-navy transition-colors hover:text-royal"
+                className="mt-0.5 block font-display text-[clamp(18px,1.4vw,22px)] font-bold text-navy transition-colors hover:text-royal"
               >
                 {company.phone.display}
               </a>
@@ -106,17 +106,17 @@ export default function ContactPage() {
           </Reveal>
 
           <Reveal delay={0.2} className="shape-leaf-md bg-brand p-8 text-white">
-            <span className="inline-flex rounded-full border border-white/25 bg-white/12 px-3.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.14em]">
+            <span className="inline-flex rounded-full border border-white/25 bg-white/12 px-3.5 py-1 font-sans text-[11px] font-bold uppercase tracking-[0.16em]">
               PDF Summary
             </span>
-            <h2 className="mt-4 font-display text-[24px] font-bold !text-white">Product catalogue</h2>
-            <p className="mt-2.5 text-[14.5px] leading-relaxed text-white/85">
+            <h2 className="mt-4 text-h3 !text-white">Product catalogue</h2>
+            <p className="mt-2.5 text-[clamp(14px,1vw,15.5px)] leading-[1.45] text-white/85">
               Download the DSS overview reference listing all five LED fixture families and in-house capabilities.
             </p>
             <a
               href={company.catalogueHref}
               download
-              className="group mt-6 inline-flex items-center gap-3 rounded-full bg-white py-2 pl-5 pr-2 text-[14px] font-bold text-navy transition-all hover:bg-navy hover:text-white"
+              className="group mt-6 inline-flex items-center gap-3 rounded-full bg-white py-2 pl-5 pr-2 font-sans text-[14px] font-bold text-navy transition-all hover:bg-navy hover:text-white"
             >
               <span>Download Catalogue</span>
               <span className="inline-flex size-8 items-center justify-center rounded-full bg-navy text-cyan group-hover:bg-cyan group-hover:text-navy">

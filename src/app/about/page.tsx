@@ -148,8 +148,8 @@ export default function AboutPage() {
                   <ul className="mt-5 space-y-4">
                     {values.map((v) => (
                       <li key={v.title} className="rounded-[22px] bg-mist/70 px-4 py-3">
-                        <p className="font-display text-[16px] font-bold text-navy">{v.title}</p>
-                        <p className="mt-0.5 text-[14px] leading-snug text-body">{v.text}</p>
+                        <p className="font-display text-[clamp(15px,1.13vw,18px)] font-bold text-navy">{v.title}</p>
+                        <p className="mt-0.5 text-[clamp(13px,0.95vw,15px)] leading-snug text-body">{v.text}</p>
                       </li>
                     ))}
                   </ul>
@@ -179,10 +179,10 @@ export default function AboutPage() {
             {capabilities.map((c, i) => (
               <StaggerArcItem key={c} y={20}>
                 <span className="inline-flex items-center gap-3 rounded-full border border-line bg-mist/80 py-3 pl-3 pr-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan hover:bg-white hover:shadow-[0_14px_28px_-18px_rgba(3,69,184,0.45)]">
-                  <span className="inline-flex size-8 items-center justify-center rounded-full bg-white font-mono text-[11px] font-medium text-royal">
+                  <span className="inline-flex size-8 items-center justify-center rounded-full bg-white font-sans text-[11px] font-bold tabular-nums text-royal">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="font-display text-[15.5px] font-bold text-navy">{c}</span>
+                  <span className="font-display text-[clamp(14.5px,1.05vw,17px)] font-bold text-navy">{c}</span>
                 </span>
               </StaggerArcItem>
             ))}
@@ -198,7 +198,7 @@ export default function AboutPage() {
                 <span className="inline-flex rounded-full border border-white/30 bg-white/10 px-4 py-1.5 eyebrow !text-white">
                   Quality & enquiry
                 </span>
-                <p className="mt-5 font-display text-3xl font-bold leading-snug lg:text-4xl">
+                <p className="mt-5 font-display text-[clamp(24px,2.2vw,38px)] font-extrabold leading-[1.12] tracking-[-0.03em] !text-white">
                   Discuss your LED fixture or pressure die-casting requirement with our team.
                 </p>
               </div>

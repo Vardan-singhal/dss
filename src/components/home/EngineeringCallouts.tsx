@@ -250,13 +250,13 @@ export function EngineeringCallouts() {
                 }`}
               >
                 <span
-                  className={`inline-flex size-8 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-medium transition-colors ${
+                  className={`inline-flex size-8 shrink-0 items-center justify-center rounded-full font-sans text-[11px] font-bold tabular-nums transition-colors ${
                     isActive ? "bg-brand text-white" : "bg-white text-royal"
                   }`}
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="font-display text-[14.5px] font-bold leading-tight">{c.label}</span>
+                <span className="font-display text-[clamp(14px,1.05vw,17px)] font-bold leading-tight">{c.label}</span>
               </motion.button>
             );
           })}
@@ -281,13 +281,13 @@ export function EngineeringCallouts() {
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => setSelected(c.id)}
-                  className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-[13.5px] font-semibold transition-all ${
+                  className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 font-display text-[13.5px] font-bold transition-all ${
                     isActive
                       ? "border-transparent bg-navy text-white"
                       : "border-line bg-mist text-navy hover:border-cyan"
                   }`}
                 >
-                  <span className={`font-mono text-[11px] ${isActive ? "text-cyan" : "text-royal"}`}>
+                  <span className={`font-sans text-[11px] font-bold tabular-nums ${isActive ? "text-cyan" : "text-royal"}`}>
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   {c.label}
@@ -312,8 +312,8 @@ export function EngineeringCallouts() {
                 <Crosshair className="size-5" aria-hidden="true" />
               </span>
               <div>
-                <p className="font-display text-[17px] font-bold text-navy">{activeCallout.label}</p>
-                <p className="mt-0.5 text-[14.5px] leading-snug text-body">{activeCallout.detail}</p>
+                <p className="font-display text-[clamp(16px,1.2vw,20px)] font-bold text-navy">{activeCallout.label}</p>
+                <p className="mt-0.5 text-[clamp(13.5px,1vw,16px)] leading-snug text-body">{activeCallout.detail}</p>
               </div>
             </motion.div>
           </AnimatePresence>

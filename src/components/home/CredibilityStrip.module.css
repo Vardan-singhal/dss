@@ -1,0 +1,170 @@
+.section {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 65% 95% at 88% 12%, rgba(168, 214, 255, 0.38), transparent 62%),
+    radial-gradient(ellipse 60% 90% at 10% 92%, rgba(173, 218, 255, 0.34), transparent 60%),
+    linear-gradient(135deg, #f9fcff 0%, #eff6ff 52%, #e6f2ff 100%);
+}
+
+/* Subtle sweeping atmospheric light ribbons matching the section backdrop */
+.waveTop,
+.waveBottom {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+.waveTop {
+  top: -58%;
+  right: -12%;
+  width: 58%;
+  height: 145%;
+  border: 1.5px solid rgba(255, 255, 255, 0.78);
+  background: radial-gradient(ellipse at 35% 65%, rgba(255, 255, 255, 0.55), rgba(186, 224, 255, 0.14) 65%, transparent);
+  transform: rotate(-16deg);
+}
+
+.waveBottom {
+  bottom: -68%;
+  left: -14%;
+  width: 54%;
+  height: 145%;
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  background: radial-gradient(ellipse at 65% 35%, rgba(255, 255, 255, 0.5), rgba(186, 224, 255, 0.16) 65%, transparent);
+  transform: rotate(-14deg);
+}
+
+.dotsLeft,
+.dotsRight {
+  position: absolute;
+  pointer-events: none;
+  width: 92px;
+  height: 36px;
+  background-image: radial-gradient(rgba(114, 168, 224, 0.34) 1.25px, transparent 1.25px);
+  background-size: 9px 9px;
+}
+
+.dotsLeft {
+  top: 22%;
+  left: 2%;
+}
+
+.dotsRight {
+  bottom: 18%;
+  right: 3%;
+}
+
+/* Outer slanted bar shell + layered blue wings */
+.barWrap {
+  position: relative;
+  margin-inline: auto;
+  padding-inline: 4px;
+}
+
+.wingLeft,
+.wingRight {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 16px;
+}
+
+.wingLeft {
+  top: -5px;
+  left: -4px;
+  width: 84px;
+  height: 68%;
+  background: linear-gradient(135deg, #2cb8ff 0%, #066ae0 65%, #0a49b8 100%);
+  box-shadow: 0 10px 24px -10px rgba(3, 69, 184, 0.45);
+}
+
+.wingRight {
+  right: -4px;
+  bottom: -5px;
+  width: 84px;
+  height: 68%;
+  background: linear-gradient(135deg, #1aa7ff 0%, #0463d4 65%, #073fa6 100%);
+  box-shadow: 0 10px 24px -10px rgba(3, 69, 184, 0.45);
+}
+
+.bar {
+  position: relative;
+  z-index: 1;
+  border-radius: 22px;
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.97) 0%, rgba(246, 250, 255, 0.94) 58%, rgba(231, 243, 255, 0.94) 100%);
+  backdrop-filter: blur(16px);
+  box-shadow:
+    inset 0 1.5px 3px #ffffff,
+    inset 0 -1px 3px rgba(154, 202, 246, 0.3),
+    0 18px 42px -22px rgba(16, 8, 120, 0.24),
+    0 8px 20px -12px rgba(0, 136, 212, 0.16);
+}
+
+.barHighlight {
+  position: absolute;
+  bottom: -3.5px;
+  left: 50%;
+  z-index: 2;
+  width: clamp(88px, 11%, 138px);
+  height: 6px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0355ca 0%, #0098ef 45%, #2ec7ff 100%);
+  box-shadow: 0 4px 12px rgba(0, 152, 239, 0.48);
+}
+
+.iconBox {
+  background: linear-gradient(145deg, #f8fbff 0%, #e1efff 100%);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  color: var(--color-royal);
+  box-shadow:
+    inset 0 1px 2px #ffffff,
+    0 8px 18px -10px rgba(3, 69, 184, 0.34);
+}
+
+.item:hover .iconBox {
+  background: linear-gradient(145deg, #100878 0%, #09044d 100%);
+  border-color: rgba(16, 8, 120, 0.9);
+  color: #ffffff;
+  box-shadow: 0 12px 24px -10px rgba(9, 4, 77, 0.55);
+}
+
+@media (min-width: 1024px) {
+  .barWrap {
+    padding-inline: 18px;
+  }
+
+  .wingLeft,
+  .wingRight {
+    width: 104px;
+    height: 76%;
+    border-radius: 18px;
+    transform: skewX(-20deg);
+  }
+
+  .wingLeft {
+    top: -6px;
+    left: 10px;
+  }
+
+  .wingRight {
+    right: 10px;
+    bottom: -6px;
+  }
+
+  .bar {
+    border-radius: 20px;
+    transform: skewX(-20deg);
+  }
+
+  .barHighlight {
+    transform: translateX(-50%) skewX(-20deg);
+  }
+
+  .content {
+    transform: skewX(20deg);
+  }
+}
+

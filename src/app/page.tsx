@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
 import { CredibilityStrip } from "@/components/home/CredibilityStrip";
-import { PortfolioBento } from "@/components/home/PortfolioBento";
 import { AboutIntro } from "@/components/home/AboutIntro";
+import { PortfolioBento } from "@/components/home/PortfolioBento";
 import { ManufacturingShowcase } from "@/components/home/ManufacturingShowcase";
 import { EngineeringCallouts } from "@/components/home/EngineeringCallouts";
 import { IndustryShowcase } from "@/components/home/IndustryShowcase";
@@ -20,8 +20,8 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <AboutIntro />
       <CredibilityStrip />
+      <AboutIntro />
       <PortfolioBento />
       <ManufacturingShowcase />
       <EngineeringCallouts />

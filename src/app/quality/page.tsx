@@ -95,13 +95,13 @@ export default function QualityPage() {
                     <c.icon className="size-7" strokeWidth={1.55} aria-hidden="true" />
                   </span>
                   <div>
-                    <p className="font-display text-[25px] font-bold leading-tight text-navy">{c.name}</p>
-                    <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-royal">{c.scope}</p>
+                    <p className="text-h3 font-display text-navy">{c.name}</p>
+                    <p className="mt-1 font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-royal">{c.scope}</p>
                   </div>
                 </div>
-                <p className="text-[15.5px] leading-relaxed text-body md:col-span-6">{c.text}</p>
+                <p className="text-[clamp(14px,1.05vw,16px)] leading-[1.45] text-body md:col-span-6">{c.text}</p>
                 <div className="md:col-span-2 md:text-right">
-                  <span className="inline-flex rounded-full border border-line bg-white px-4 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-mute">
+                  <span className="inline-flex rounded-full border border-line bg-white px-4 py-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-mute">
                     Verification pending
                   </span>
                 </div>

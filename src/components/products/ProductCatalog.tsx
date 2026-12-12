@@ -37,7 +37,7 @@ function Select({
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="pl-3 font-mono text-[10.5px] uppercase tracking-[0.14em] text-mute">
+      <label htmlFor={id} className="pl-3 font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-mute">
         {label}
       </label>
       <select
@@ -119,7 +119,7 @@ export function ProductCatalog({ category, products }: { category: Category; pro
           <div className="flex flex-wrap items-center gap-3">
             <span
               aria-live="polite"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-mono text-[11.5px] uppercase tracking-[0.12em] text-navy"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-sans text-[11.5px] font-semibold uppercase tracking-[0.14em] text-navy"
             >
               <SlidersHorizontal className="size-3.5 text-ocean" aria-hidden="true" />
               {filtered.length} of {products.length} listings
@@ -139,7 +139,7 @@ export function ProductCatalog({ category, products }: { category: Category; pro
 
         {/* Sliding active-pill series bar */}
         <div className="mt-5">
-          <p className="pl-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-mute">Product series</p>
+          <p className="pl-2 font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-mute">Product series</p>
           <ul className="mt-2.5 flex flex-wrap gap-2">
             <li className="relative">
               <button

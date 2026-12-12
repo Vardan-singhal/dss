@@ -101,7 +101,7 @@ export function ProductPortfolio() {
                     </div>
 
                     <div className={`px-2 lg:col-span-6 ${reverse ? "lg:order-1" : ""}`}>
-                      <span className="inline-flex items-center gap-2 rounded-full bg-mist px-4 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-royal">
+                      <span className="inline-flex items-center gap-2 rounded-full bg-mist px-4 py-1.5 font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-royal">
                         {String(index + 1).padStart(2, "0")} · {count} LISTINGS
                       </span>
                       <h2 className="mt-5 text-h2 transition-colors duration-300 group-hover:text-royal">
@@ -118,7 +118,7 @@ export function ProductPortfolio() {
                           </span>
                         ))}
                       </div>
-                      <span className="mt-8 inline-flex items-center gap-2 rounded-full bg-mist px-5 py-2.5 font-display text-[14px] font-bold text-navy transition-colors duration-300 group-hover:bg-navy group-hover:text-white">
+                      <span className="mt-8 inline-flex items-center gap-2 rounded-full bg-mist px-5 py-2.5 font-sans text-[14px] font-bold text-navy transition-colors duration-300 group-hover:bg-navy group-hover:text-white">
                         Explore {category.name}
                         <ArrowUpRight className="size-4 text-cyan" aria-hidden="true" />
                       </span>

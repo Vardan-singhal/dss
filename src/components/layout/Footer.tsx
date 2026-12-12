@@ -31,8 +31,8 @@ export function Footer() {
         <Reveal className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <Logo tone="light" />
-            <p className="mt-7 max-w-sm text-[15px] leading-relaxed text-white/70">{company.description}</p>
-            <p className="mt-7 inline-flex items-center gap-2.5 rounded-full border border-cyan/25 bg-white/[0.06] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.12em] text-white/85">
+            <p className="mt-7 max-w-sm text-[clamp(14px,1.02vw,16px)] leading-[1.5] text-white/70">{company.description}</p>
+            <p className="mt-7 inline-flex items-center gap-2.5 rounded-full border border-cyan/25 bg-white/[0.06] px-4 py-2 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-white/85">
               <ShieldCheck className="size-4 shrink-0 text-cyan" aria-hidden="true" />
               ISO 9001:2015 · IP66 · CE
             </p>

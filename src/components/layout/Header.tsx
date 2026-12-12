@@ -217,7 +217,7 @@ export function Header() {
                     className="pointer-events-none absolute -right-12 -top-12 size-44 rounded-full border border-white/20"
                   />
                   <div className="relative">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-white">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-white">
                       Portfolio
                     </span>
                     <p className="mt-5 font-display text-[22px] font-bold leading-snug">
@@ -263,7 +263,7 @@ export function Header() {
                         <p className="mt-3.5 font-display text-[14.5px] font-bold leading-snug text-navy transition-colors group-hover:text-royal">
                           {category.name}
                         </p>
-                        <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.08em] text-mute">
+                        <p className="mt-1 font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-mute">
                           {getProductsByCategory(category.slug).length} listed
                         </p>
                       </Link>
@@ -303,7 +303,7 @@ export function Header() {
                           aria-expanded={mobileProducts}
                           aria-controls="mobile-products"
                           onClick={() => setMobileProducts((v) => !v)}
-                          className="flex w-full items-center justify-between py-3.5 text-left font-display text-[17px] font-bold text-navy"
+                          className="flex w-full items-center justify-between py-3.5 text-left font-sans text-[16px] font-bold text-navy"
                         >
                           {item.label}
                           <span className="inline-flex size-8 items-center justify-center rounded-full bg-white text-royal">
@@ -359,7 +359,7 @@ export function Header() {
                           href={item.href}
                           onClick={closeAll}
                           aria-current={isActive(item.href) ? "page" : undefined}
-                          className={`flex items-center justify-between rounded-full px-5 py-3.5 font-display text-[17px] font-bold transition-colors ${
+                          className={`flex items-center justify-between rounded-full px-5 py-3.5 font-sans text-[16px] font-bold transition-colors ${
                             isActive(item.href) ? "bg-navy text-white" : "bg-mist/70 text-navy hover:bg-haze"
                           }`}
                         >
