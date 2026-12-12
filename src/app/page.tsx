@@ -2,10 +2,15 @@ import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
 import { CredibilityStrip } from "@/components/home/CredibilityStrip";
 import { AboutIntro } from "@/components/home/AboutIntro";
+import { AboutWhoWeAre } from "@/components/home/AboutWhoWeAre";
+import { ClienteleSection } from "@/components/home/ClienteleSection";
 import { PortfolioBento } from "@/components/home/PortfolioBento";
+import { FeaturedProducts } from "@/components/home/FeaturedProducts";
+import { IndustryShowcase } from "@/components/home/IndustryShowcase";
 import { ManufacturingShowcase } from "@/components/home/ManufacturingShowcase";
 import { EngineeringCallouts } from "@/components/home/EngineeringCallouts";
-import { IndustryShowcase } from "@/components/home/IndustryShowcase";
+import { VisionMissionSection } from "@/components/home/VisionMissionSection";
+import { BlogSection } from "@/components/home/BlogSection";
 import { CertificationStrip } from "@/components/home/CertificationStrip";
 import { FinalCta } from "@/components/home/FinalCta";
 
@@ -22,10 +27,15 @@ export default function HomePage() {
       <Hero />
       <CredibilityStrip />
       <AboutIntro />
+      <AboutWhoWeAre />
+      <ClienteleSection />
       <PortfolioBento />
+      <FeaturedProducts />
+      <IndustryShowcase />
       <ManufacturingShowcase />
       <EngineeringCallouts />
-      <IndustryShowcase />
+      <VisionMissionSection />
+      <BlogSection />
       <CertificationStrip />
       <FinalCta />
     </>

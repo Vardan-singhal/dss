@@ -4,7 +4,7 @@ import { Inter, Manrope } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MotionProvider } from "@/components/ui/MotionProvider";
-import { ScrollProgressRail } from "@/components/ui/MotionPrimitives";
+import { ScrollToTopButton } from "@/components/ui/MotionPrimitives";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { company, siteUrl } from "@/lib/site";
 import "./globals.css";
@@ -90,7 +90,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to content
         </a>
         <MotionProvider>
-          <ScrollProgressRail />
+          <ScrollToTopButton />
           <Header />
           <main id="main">{children}</main>
           <Footer />

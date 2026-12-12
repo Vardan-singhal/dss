@@ -6,28 +6,10 @@ import { SplitLinesReveal, StaggerArc, StaggerArcItem } from "../ui/MotionPrimit
 import { Reveal } from "../ui/Reveal";
 import { SectionHeader } from "../ui/SectionHeader";
 
-const certifications = [
-  {
-    icon: BadgeCheck,
-    name: "ISO 9001:2015",
-    scope: "Quality Management",
-    text: "Quality management system standard referenced in the DSS catalogue.",
-    elevated: false,
-  },
-  {
-    icon: Droplets,
-    name: "IP66",
-    scope: "Ingress Protection",
-    text: "Ingress protection rating stated for DSS LED fixtures, subject to model-level verification.",
-    elevated: true,
-  },
-  {
-    icon: Globe2,
-    name: "CE",
-    scope: "Conformity Marking",
-    text: "Conformity marking applicable to relevant fixture models, subject to verification.",
-    elevated: false,
-  },
+const certificationLogos = [
+  { icon: BadgeCheck, name: "ISO 9001:2015", slotLabel: "Certification Logo Slot" },
+  { icon: Droplets, name: "IP66", slotLabel: "Certification Logo Slot" },
+  { icon: Globe2, name: "CE", slotLabel: "Certification Logo Slot" },
 ];
 
 export function CertificationStrip() {
@@ -42,13 +24,12 @@ export function CertificationStrip() {
         <div className="container-dss relative">
           <div className="section-heading-row flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
             <SectionHeader
-              eyebrow="Quality & certifications"
+              eyebrow="Certifications"
               title={
                 <span id="quality-title">
-                  <SplitLinesReveal lines={["Quality You Can", "Rely On."]} />
+                  <SplitLinesReveal lines={["Certifications &", "Standards."]} />
                 </span>
               }
-              description="Quality is governed across our in-house operations, from die casting and machining to finishing and product inspection."
             />
             <Reveal delay={0.18} className="self-start lg:self-auto">
               <ButtonLink href="/quality" variant="secondary" arrow>
@@ -57,52 +38,27 @@ export function CertificationStrip() {
             </Reveal>
           </div>
 
-          {/* Sculpted triad of cathedral-arch optical domes */}
-          <StaggerArc className="section-content grid items-stretch md:mt-12 gap-7 md:grid-cols-3 lg:gap-9" stagger={0.12}>
-            {certifications.map((item) => (
-              <StaggerArcItem
-                key={item.name}
-                y={40}
-                className={item.elevated ? "md:-translate-y-6" : ""}
-              >
-                <div
-                  className={`shape-arch-dome group relative flex h-full flex-col items-center overflow-hidden border px-8 pb-9 pt-14 text-center transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 ${
-                    item.elevated
-                      ? "border-ocean/25 bg-white shadow-[0_38px_72px_-36px_rgba(3,69,184,0.36)]"
-                      : "border-white bg-white/92 shadow-[0_28px_58px_-38px_rgba(16,8,120,0.28)] hover:border-cyan/40"
-                  }`}
-                >
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-[radial-gradient(ellipse_at_50%_0%,rgba(0,185,237,0.18),transparent_72%)] opacity-75 transition-opacity duration-500 group-hover:opacity-100"
-                  />
-                  <span
-                    className={`relative inline-flex size-20 items-center justify-center rounded-full transition-transform duration-500 group-hover:scale-108 ${
-                      item.elevated
-                        ? "bg-brand text-white shadow-[0_18px_36px_-14px_rgba(0,136,212,0.8)]"
-                        : "bg-mist text-royal group-hover:bg-navy group-hover:text-cyan"
-                    }`}
-                  >
-                    <item.icon className="size-8" strokeWidth={1.55} aria-hidden="true" />
+          <StaggerArc className="section-content grid gap-6 sm:grid-cols-3 lg:gap-8" stagger={0.1}>
+            {certificationLogos.map((item) => (
+              <StaggerArcItem key={item.name} y={28}>
+                <div className="group flex h-36 flex-col items-center justify-center rounded-[30px] border border-dashed border-ocean/30 bg-white/92 px-6 py-6 text-center shadow-[0_20px_44px_-32px_rgba(16,8,120,0.28)] transition-all duration-400 hover:-translate-y-1 hover:border-solid hover:border-navy/35 hover:bg-white sm:h-40">
+                  <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-mist text-royal transition-colors duration-300 group-hover:bg-navy group-hover:text-white">
+                    <item.icon className="size-6" strokeWidth={1.65} aria-hidden="true" />
                   </span>
-                  <p className="mt-7 font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-royal">{item.scope}</p>
-                  <h3 className="mt-2 text-h3 text-navy">
+                  <p className="mt-3 font-display text-[clamp(18px,1.4vw,24px)] font-bold tracking-[-0.02em] text-navy">
                     {item.name}
-                  </h3>
-                  <p className="mt-3.5 max-w-[28ch] text-[clamp(14px,1vw,16px)] leading-[1.45] text-body">{item.text}</p>
-                  <span className="mt-auto pt-7">
-                    <span className="inline-flex rounded-full border border-line bg-mist px-4 py-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-mute">
-                      Verification pending
-                    </span>
+                  </p>
+                  <span className="mt-1 font-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] text-mute">
+                    {item.slotLabel}
                   </span>
                 </div>
               </StaggerArcItem>
             ))}
           </StaggerArc>
 
-          <p className="mt-10 text-center text-[12.5px] text-mute">
-            Authentic certificate copies will be published after client verification. No fabricated certification
-            numbers are displayed.
+          <p className="mt-8 text-center text-[12.5px] text-mute">
+            Placeholder certification logo slots shown; official ISO 9001:2015, IP66, and CE logo files will be placed
+            here upon client verification.
           </p>
         </div>
       </div>
