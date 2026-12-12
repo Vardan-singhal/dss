@@ -4,7 +4,7 @@ import { Reveal } from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How Darshan Singh Auto Pvt. Ltd. handles information submitted through its enquiry forms.",
+  description: "Information about the DSS website enquiry previews and contact options.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -16,13 +16,13 @@ export default function PrivacyPage() {
         <h1>Privacy Policy</h1>
         <div className="mt-8 space-y-5 text-lead">
           <p>
-            Enquiries submitted through the DSS website are used solely to respond to your business or product
-            requirement. Details provided—including name, company, email address, phone number and requirement
-            description—are stored securely in our enquiry database.
+            The enquiry forms on this website are interactive previews. Information entered into them stays in
+            the current page and is not submitted to DSS or saved by the website. Refreshing or leaving the page
+            clears the form.
           </p>
           <p>
-            We do not sell or share enquiry data with third-party marketers. To request a correction or deletion of
-            your details, please contact Darshan Singh Auto Pvt. Ltd. using the details listed on our Contact page.
+            To discuss a business or product requirement, call DSS using the number on our Contact page.
+            The embedded Google Map is provided by Google and is subject to its privacy policy.
           </p>
           <p className="rounded-full bg-white px-5 py-3 text-[13px] text-mute">
             Working summary — full legal privacy policy text is subject to confirmation by DSS management.

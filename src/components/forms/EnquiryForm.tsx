@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
+import { AlertCircle, CheckCircle2 } from "lucide-react";
 import { categoryOptions, validateEnquiry, type EnquiryErrors, type EnquiryType } from "@/lib/enquiry";
+import { company } from "@/lib/site";
 import { buttonClass } from "../ui/ButtonLink";
 
 type Props = {
@@ -93,16 +94,15 @@ export function EnquiryForm({
 
   const [values, setValues] = useState<Values>(initial);
   const [errors, setErrors] = useState<EnquiryErrors>({});
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
-  const [reference, setReference] = useState("");
 
   const update = (key: keyof Values) => (event: { target: { value: string } }) => {
     setValues((v) => ({ ...v, [key]: event.target.value }));
     setErrors((e) => ({ ...e, [key]: undefined }));
   };
 
-  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const result = validateEnquiry({ ...values, enquiryType });
     if (Object.keys(result.errors).length > 0) {
@@ -114,35 +114,9 @@ export function EnquiryForm({
       return;
     }
 
-    setStatus("submitting");
-    setMessage("");
-    try {
-      const response = await fetch("/api/enquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, enquiryType }),
-      });
-      const data = (await response.json().catch(() => ({}))) as {
-        ok?: boolean;
-        message?: string;
-        reference?: string;
-        errors?: EnquiryErrors;
-      };
-      if (!response.ok || !data.ok) {
-        setErrors(data.errors ?? {});
-        setStatus("error");
-        setMessage(data.message ?? "Your enquiry could not be saved. Please try again.");
-        return;
-      }
-      setStatus("success");
-      setReference(data.reference ?? "");
-      setMessage("Thank you. Your enquiry has been saved for review by the DSS team.");
-      setValues(initial);
-      setErrors({});
-    } catch {
-      setStatus("error");
-      setMessage("Network error. Your enquiry was not sent. Please check your connection or call us directly.");
-    }
+    setStatus("success");
+    setMessage("Your enquiry preview is complete. Nothing has been sent or saved. Call DSS to discuss your requirements.");
+    setErrors({});
   };
 
   const describedBy = (key: keyof Values, hint?: string) => {
@@ -170,6 +144,11 @@ export function EnquiryForm({
         {title}
       </h2>
       <p className="mt-2.5 max-w-xl text-[15px] text-body">{description}</p>
+
+      <p className="mt-3 text-[13px] text-mute">
+        This form is a preview only. To make an enquiry, call{" "}
+        <a href={company.phone.href} className="font-semibold text-royal underline">{company.phone.display}</a>.
+      </p>
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2">
         <Field id={`${id}-fullName`} label="Full name" error={errors.fullName}>
@@ -308,9 +287,8 @@ export function EnquiryForm({
 
       <div className="mt-8 flex flex-col gap-5">
         <div>
-          <button type="submit" disabled={status === "submitting"} className={buttonClass({ variant: "gradient" })}>
-            {status === "submitting" && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
-            {status === "submitting" ? "Sending enquiry..." : "Submit enquiry"}
+          <button type="submit" className={buttonClass({ variant: "gradient" })}>
+            Preview enquiry
           </button>
         </div>
 
@@ -330,11 +308,7 @@ export function EnquiryForm({
               )}
               <div>
                 <p className="font-medium">{message}</p>
-                {status === "success" && reference && (
-                  <p className="mt-1 font-mono text-[12px] uppercase tracking-[0.12em] text-royal">
-                    Reference · {reference}
-                  </p>
-                )}
+
               </div>
             </div>
           )}

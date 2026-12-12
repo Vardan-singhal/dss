@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Download, MapPin, Phone } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -5,7 +6,7 @@ import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { SplitLinesReveal } from "@/components/ui/MotionPrimitives";
-import { categories, getProduct } from "@/lib/products";
+import { ProductEnquiryForm } from "@/components/forms/ProductEnquiryForm";
 import { company } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -15,15 +16,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-export default async function ContactPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ category?: string; model?: string }>;
-}) {
-  const { category, model } = await searchParams;
-  const validCategory = categories.some((c) => c.slug === category) ? category : undefined;
-  const validModel =
-    validCategory && model && getProduct(validCategory, model) ? model : model && validCategory ? model : undefined;
+export default function ContactPage() {
   const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(company.mapQuery)}&output=embed`;
 
   return (
@@ -139,20 +132,14 @@ export default async function ContactPage({
               id="business-enquiry"
               enquiryType="business"
               title="Business enquiry"
-              description="For OEM, distributor and project requirements. Your enquiry is recorded securely for review by the DSS team."
+              description="Preview your OEM, distributor or project requirements. Call DSS to discuss your enquiry."
               shape="leaf"
             />
           </Reveal>
           <Reveal delay={0.1}>
-            <EnquiryForm
-              id="product-enquiry"
-              enquiryType="product"
-              title="Product enquiry"
-              description="Select a fixture category and optional model number. Include expected quantity so our team can respond accurately."
-              defaultCategory={validCategory ?? ""}
-              defaultModel={validModel ?? ""}
-              shape="flip"
-            />
+            <Suspense fallback={<p className="p-8 text-body">Loading product enquiry preview...</p>}>
+              <ProductEnquiryForm />
+            </Suspense>
           </Reveal>
         </div>
       </section>

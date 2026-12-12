@@ -25,7 +25,7 @@ export type EnquiryErrors = Partial<Record<EnquiryField, string>>;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_PATTERN = /^\+?[0-9\s()-]{7,20}$/;
 
-// Shared by the browser form (inline errors) and the API route (server-side enforcement).
+// Browser-only validation for the enquiry preview.
 export function validateEnquiry(input: unknown): { values: EnquiryValues; errors: EnquiryErrors } {
   const raw = (typeof input === "object" && input !== null ? input : {}) as Record<string, unknown>;
   const read = (key: string) => (typeof raw[key] === "string" ? (raw[key] as string).trim() : "");
