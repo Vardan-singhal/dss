@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 300" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="housing" x2="1" y2=".1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#7298ba"/>
+      <stop offset=".18" stop-color="#e8f5ff"/>
+      <stop offset=".35" stop-color="#a3bfd8"/>
+      <stop offset=".54" stop-color="#f8fcff"/>
+      <stop offset=".73" stop-color="#9cbad5"/>
+      <stop offset=".9" stop-color="#ecf6ff"/>
+      <stop offset="1" stop-color="#7197b8"/>
+    </linearGradient>
+    <linearGradient id="face" x2="1" y2="0" gradientUnits="objectBoundingBox">
+      <stop stop-color="#7da9cd"/>
+      <stop offset=".13" stop-color="#f7fcff"/>
+      <stop offset=".26" stop-color="#a3c6e4"/>
+      <stop offset=".48" stop-color="#eff9ff"/>
+      <stop offset=".72" stop-color="#a5c5e0"/>
+      <stop offset=".87" stop-color="#fcfeff"/>
+      <stop offset="1" stop-color="#7a9ebb"/>
+    </linearGradient>
+    <radialGradient id="lens" cx=".32" cy=".46" r=".7" gradientTransform="translate(0 .12) scale(1 .76)">
+      <stop stop-color="#fbfeff" stop-opacity=".98"/>
+      <stop offset=".48" stop-color="#e0f3ff" stop-opacity=".95"/>
+      <stop offset=".8" stop-color="#acd5f2" stop-opacity=".92"/>
+      <stop offset="1" stop-color="#82b3d9" stop-opacity=".96"/>
+    </radialGradient>
+    <linearGradient id="sheen" x2=".97" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fff" stop-opacity=".94"/>
+      <stop offset=".48" stop-color="#fff" stop-opacity=".15"/>
+      <stop offset=".72" stop-color="#b0d5f1" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".86"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-8%" width="155%" height="118%">
+      <feDropShadow dx="3" dy="3" stdDeviation="3" flood-color="#789dbc" flood-opacity=".43"/>
+    </filter>
+    <clipPath id="glass">
+      <ellipse cx="41" cy="150" rx="25" ry="132"/>
+    </clipPath>
+  </defs>
+  <g filter="url(#shadow)">
+    <path d="M43 3C66 0 91 61 94 140c3 82-15 141-36 155-5 3-11 3-17 1C22 287 7 228 7 150 7 69 23 9 43 3Z" fill="url(#housing)" stroke="#86a9c7" stroke-width="1.2"/>
+    <path d="M53 6c24 14 40 77 40 144S77 280 55 295M60 17c17 18 29 70 30 128 1 59-10 113-28 137" fill="none" stroke="#e9f6ff" stroke-width="1.7"/>
+    <path d="M62 28C78 50 85 101 86 142c1 50-6 101-22 126" fill="none" stroke="#7eabc9" stroke-width="1.5" opacity=".7"/>
+    <ellipse cx="43" cy="150" rx="36" ry="147" fill="url(#face)" stroke="#a4c1d8" stroke-width="1.3"/>
+    <ellipse cx="41" cy="150" rx="31" ry="143" fill="#c6e2f7" stroke="#f8fdff" stroke-width="1.7"/>
+    <ellipse cx="41" cy="150" rx="27" ry="135" fill="url(#lens)" stroke="#83b0d4" stroke-width="1.5"/>
+    <ellipse cx="41" cy="150" rx="24.5" ry="131" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1.2"/>
+    <g clip-path="url(#glass)">
+      <path d="M37 18c-14 48-20 124-16 180 1 23 5 50 10 69-10-19-17-67-17-109 0-62 11-119 23-140Z" fill="url(#sheen)"/>
+      <path d="M48 19c12 28 17 77 18 114 1 68-7 121-18 146 8-41 11-86 10-143-1-52-4-85-10-117Z" fill="#b6ddf4" opacity=".62"/>
+      <path d="M30 39c-6 23-11 65-11 96m35 86c-2 17-5 40-10 51" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="1.6" opacity=".83"/>
+    </g>
+    <g stroke-linejoin="round">
+      <path d="m41 7 6-5 8 4 1 8-7 2-7-4Zm1 281 7-4 7 3-1 8-8 3-6-5Z" fill="url(#housing)" stroke="#8eacc7" stroke-width="1"/>
+      <path d="m71 56 6 8 6 29-3 10-5-5-1-23-5-12Zm9 150 3 9-5 25-7 11-2-7 5-12 1-20Z" fill="#d2e6f7" stroke="#f6fcff" stroke-width="1.2"/>
+      <path d="m13 96-4 9-2 34 3 7 3-6 1-36Zm-3 63-3 7 2 32 4 9 1-8-1-33Z" fill="#e9f6ff" stroke="#8eb2d0" stroke-width=".9"/>
+    </g>
+  </g>
+</svg>
