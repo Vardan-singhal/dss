@@ -1,66 +1,56 @@
-"use client";
+﻿import Link from "next/link";
+import { ArrowUpRight, Droplets, ShieldCheck } from "lucide-react";
+import styles from "./CertificationStrip.module.css";
 
-import { BadgeCheck, Droplets, Globe2 } from "lucide-react";
-import { ButtonLink } from "../ui/ButtonLink";
-import { SplitLinesReveal, StaggerArc, StaggerArcItem } from "../ui/MotionPrimitives";
-import { Reveal } from "../ui/Reveal";
-import { SectionHeader } from "../ui/SectionHeader";
-
-const certificationLogos = [
-  { icon: BadgeCheck, name: "ISO 9001:2015", slotLabel: "Certification Logo Slot" },
-  { icon: Droplets, name: "IP66", slotLabel: "Certification Logo Slot" },
-  { icon: Globe2, name: "CE", slotLabel: "Certification Logo Slot" },
+const certifications = [
+  { name: "ISO 9001:2015", Icon: ShieldCheck },
+  { name: "IP66", Icon: Droplets },
+  { name: "CE", Icon: null },
 ];
 
 export function CertificationStrip() {
   return (
-    <section aria-labelledby="quality-title" className="section-inset px-2 py-6 sm:px-4 lg:px-6 lg:py-8">
-      <div className="relative overflow-hidden rounded-[42px] bg-mist/90 section-space lg:rounded-[84px]">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-32 left-1/2 h-80 w-[680px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(0,185,237,0.16),transparent)]"
-        />
+    <section id="certifications" aria-labelledby="quality-title" className={styles.section}>
+      <div className={styles.surface}>
+        <svg className={styles.waves} viewBox="0 0 1882 315" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M530 0H1525C1370 64 1291 129 1148 122C976 114 977 69 812 78C682 86 670 58 530 0Z" fill="#fff" opacity=".46" />
+          <path d="M1515 0H1758C1610 49 1488 165 1284 188C1143 205 1098 155 940 132C1207 152 1387 73 1515 0Z" fill="#83c7f7" opacity=".21" />
+        </svg>
 
-        <div className="container-dss relative">
-          <div className="section-heading-row flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
-            <SectionHeader
-              eyebrow="Certifications"
-              title={
-                <span id="quality-title">
-                  <SplitLinesReveal lines={["Certifications &", "Standards."]} />
-                </span>
-              }
-            />
-            <Reveal delay={0.18} className="self-start lg:self-auto">
-              <ButtonLink href="/quality" variant="secondary" arrow>
-                Explore Our Quality Standards
-              </ButtonLink>
-            </Reveal>
+        <header className={styles.heading}>
+          <div>
+            <p className={styles.eyebrow}>Certifications</p>
+            <h2 id="quality-title">Our Quality <span>Certifications</span></h2>
+            <p className={styles.intro}>
+              International standards and product conformity marks that support safety, reliability and lasting performance.
+            </p>
           </div>
+          <Link href="/quality" className={styles.link}>
+            Explore Our Quality Standards
+            <span><ArrowUpRight aria-hidden="true" /></span>
+          </Link>
+        </header>
 
-          <StaggerArc className="section-content grid gap-6 sm:grid-cols-3 lg:gap-8" stagger={0.1}>
-            {certificationLogos.map((item) => (
-              <StaggerArcItem key={item.name} y={28}>
-                <div className="group flex h-36 flex-col items-center justify-center rounded-[30px] border border-dashed border-ocean/30 bg-white/92 px-6 py-6 text-center shadow-[0_20px_44px_-32px_rgba(16,8,120,0.28)] transition-all duration-400 hover:-translate-y-1 hover:border-solid hover:border-navy/35 hover:bg-white sm:h-40">
-                  <span className="inline-flex size-12 items-center justify-center rounded-2xl bg-mist text-royal transition-colors duration-300 group-hover:bg-navy group-hover:text-white">
-                    <item.icon className="size-6" strokeWidth={1.65} aria-hidden="true" />
-                  </span>
-                  <p className="mt-3 font-display text-[clamp(18px,1.4vw,24px)] font-bold tracking-[-0.02em] text-navy">
-                    {item.name}
-                  </p>
-                  <span className="mt-1 font-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] text-mute">
-                    {item.slotLabel}
-                  </span>
-                </div>
-              </StaggerArcItem>
-            ))}
-          </StaggerArc>
+        <ul className={styles.cards} aria-label="Certification logo slots" role="list">
+          {certifications.map(({ name, Icon }) => (
+            <li key={name} className={styles.card}>
+              <svg className={styles.corner} viewBox="0 0 150 85" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 85C56 73 77 31 122 16C139 10 146 6 150 0V85Z" fill="#b6dffb" opacity=".65" />
+              </svg>
+              <span className={styles.icon} aria-hidden="true">
+                {Icon ? <Icon strokeWidth={1.9} /> : <span>CE</span>}
+              </span>
+              <div className={styles.label}>
+                <p>{name}</p>
+                <span>Certification Logo Slot</span>
+              </div>
+            </li>
+          ))}
+        </ul>
 
-          <p className="mt-8 text-center text-[12.5px] text-mute">
-            Placeholder certification logo slots shown; official ISO 9001:2015, IP66, and CE logo files will be placed
-            here upon client verification.
-          </p>
-        </div>
+        <p className={styles.note}>
+          Placeholder certification logo slots shown. Official ISO 9001:2015, IP66, and CE logo files will be placed here upon client verification.
+        </p>
       </div>
     </section>
   );

@@ -1,85 +1,75 @@
-"use client";
-
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
-import { ButtonLink } from "../ui/ButtonLink";
-import { ScrollExpandShell, SplitLinesReveal } from "../ui/MotionPrimitives";
+import Link from "next/link";
+import { ArrowUpRight, MessageCircleMore } from "lucide-react";
 import { Reveal } from "../ui/Reveal";
+import styles from "./FinalCta.module.css";
 
 export function FinalCta() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-  const spinA = useTransform(scrollYProgress, [0, 1], [-24, 38]);
-  const spinB = useTransform(scrollYProgress, [0, 1], [30, -30]);
-
   return (
-    <section aria-labelledby="cta-title" className="pt-6 lg:pt-8">
-      <ScrollExpandShell className="container-dss !px-0">
-        <div
-          ref={ref}
-          className="bg-brand relative isolate overflow-hidden rounded-[44px] px-7 section-space text-white shadow-[0_48px_100px_-42px_rgba(3,69,184,0.72)] sm:px-14 lg:rounded-[88px] lg:px-20"
-        >
-          <div aria-hidden="true" className="bg-technical-dark absolute inset-0 -z-10 opacity-30" />
+    <section id="start-a-conversation" aria-labelledby="cta-title" className={styles.section}>
+      <svg className={styles.waves} viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="ctaSwooshA" x1="25%" y1="0%" x2="85%" y2="100%">
+            <stop offset="0%" stopColor="#0088D4" stopOpacity="0.14" />
+            <stop offset="100%" stopColor="#F0F7FF" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="ctaSwooshB" x1="55%" y1="0%" x2="100%" y2="90%">
+            <stop offset="0%" stopColor="#00B9ED" stopOpacity="0.14" />
+            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M510 0H1060C955 118 805 182 595 215C445 238 355 210 245 245C355 150 435 72 510 0Z"
+          fill="url(#ctaSwooshA)"
+        />
+        <path
+          d="M960 0H1440V230C1295 205 1170 250 1010 285C840 322 720 275 560 315C730 220 845 112 960 0Z"
+          fill="url(#ctaSwooshB)"
+        />
+      </svg>
 
-          {/* Scroll-counter-rotating concentric optical lens arcs */}
-          <motion.svg
-            style={{ rotate: spinA }}
-            aria-hidden="true"
-            viewBox="0 0 600 600"
-            className="pointer-events-none absolute -right-28 top-1/2 h-[135%] w-auto -translate-y-1/2 opacity-[0.26] lg:-right-8"
-            fill="none"
-            stroke="white"
-          >
-            <circle cx="300" cy="300" r="286" strokeWidth="1" strokeDasharray="8 12" />
-            <circle cx="300" cy="300" r="228" strokeWidth="1.2" />
-            <circle cx="300" cy="300" r="168" strokeWidth="1" />
-            <path d="M300 14 A286 286 0 0 1 562 184" strokeWidth="3" strokeLinecap="round" />
-          </motion.svg>
-          <motion.svg
-            style={{ rotate: spinB }}
-            aria-hidden="true"
-            viewBox="0 0 420 420"
-            className="pointer-events-none absolute -right-12 top-1/2 h-[82%] w-auto -translate-y-1/2 opacity-[0.22] lg:right-12"
-            fill="none"
-            stroke="white"
-          >
-            <circle cx="210" cy="210" r="144" strokeWidth="1.2" strokeDasharray="3 8" />
-            <circle cx="210" cy="210" r="88" strokeWidth="1.6" />
-          </motion.svg>
-
-          <div className="relative max-w-3xl">
-            <Reveal variant="fade">
-              <span className="inline-flex items-center gap-2.5 rounded-full border border-white/30 bg-white/12 px-4 py-1.5 eyebrow !text-white backdrop-blur-sm">
-                <span className="size-1.5 rounded-full bg-white" aria-hidden="true" />
-                Start a conversation
+      <div className={`container-dss ${styles.inner}`}>
+        <Reveal variant="fade" duration={0.75} className={styles.content}>
+          <p className={styles.eyebrow}>Start a Conversation</p>
+          <h2 id="cta-title">
+            <span>Let’s Discuss Your</span>
+            <span>
+              <strong>LED Fixture</strong> Requirements
+            </span>
+          </h2>
+          <p className={styles.description}>
+            Connect with our team to discuss your LED fixture requirements, product specifications and manufacturing
+            needs.
+          </p>
+          <div className={styles.actions}>
+            <Link href="/contact#business-enquiry" className={styles.primary}>
+              <span>Request a Quote</span>
+              <span className={styles.primaryBadge}>
+                <ArrowUpRight aria-hidden="true" />
               </span>
-            </Reveal>
-
-            <h2 id="cta-title" className="mt-4 !text-white">
-              <SplitLinesReveal lines={["Let’s Build Better", "Lighting Solutions."]} />
-            </h2>
-
-            <Reveal delay={0.2}>
-              <p className="mt-4 max-w-[50ch] text-lead text-white/88">
-                Connect with our team to discuss your LED fixture requirements, product specifications and
-                manufacturing needs.
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.32} className="mt-6 flex flex-wrap items-center gap-3.5">
-              <ButtonLink href="/contact#business-enquiry" variant="light" arrow>
-                Request a Quote
-              </ButtonLink>
-              <ButtonLink href="/contact" variant="outline-light">
-                Contact Our Team
-              </ButtonLink>
-            </Reveal>
+            </Link>
+            <Link href="/contact" className={styles.secondary}>
+              Contact Our Team
+            </Link>
           </div>
-        </div>
-      </ScrollExpandShell>
-    </section>
+        </Reveal>
+
+              <div className={styles.artworkWrap} aria-hidden="true">
+                <Reveal variant="scale" delay={0.12} duration={0.8}>
+                  <div className={styles.artwork}>
+                    <div className={styles.rings}>
+                      <span />
+                      <span />
+                      <span />
+                      <span />
+                    </div>
+                    <div className={styles.medallion}>
+                      <MessageCircleMore className={styles.backBubble} strokeWidth={1.75} />
+                      <MessageCircleMore className={styles.frontBubble} strokeWidth={1.75} />
+                    </div>
+                  </div>
+        </Reveal>
+      </div>
+    </div>
+    </section >
   );
 }

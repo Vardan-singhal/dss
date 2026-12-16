@@ -92,8 +92,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <MotionProvider>
           <ScrollToTopButton />
           <Header />
-          <main id="main">{children}</main>
-          <Footer />
+          <div className="site-flow-shell relative w-full overflow-x-clip">
+            <main id="main">{children}</main>
+            <Footer />
+          </div>
         </MotionProvider>
         <JsonLd data={organizationSchema} />
       </body>

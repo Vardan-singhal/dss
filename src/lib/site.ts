@@ -28,6 +28,7 @@ export const mainNav = [
   { label: "Products", href: "/products", mega: true },
   { label: "Manufacturing", href: "/manufacturing" },
   { label: "Quality & Certifications", href: "/quality" },
+  { label: "Insights", href: "/insights" },
   { label: "Contact Us", href: "/contact" },
 ] as const;
 

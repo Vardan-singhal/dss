@@ -1,32 +1,28 @@
 "use client";
 
-import { CircleSlash, Diamond, Grid2X2, Layers, Slash, Waves } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import styles from "./ClienteleSection.module.css";
 
-type ClientLogo = {
-  label: string;
-  symbol: typeof Diamond;
-  src?: string;
-};
-
-// Add approved local logo paths and replace the sector labels with the corresponding client names.
-const clients: ClientLogo[] = [
-  { label: "Highways", symbol: Diamond },
-  { label: "Industrial", symbol: Waves },
-  { label: "Municipal", symbol: Slash },
-  { label: "Logistics", symbol: Grid2X2 },
-  { label: "Infrastructure", symbol: CircleSlash },
-  { label: "Commercial", symbol: Layers },
+const clientRows = [
+  [
+    { name: "Bentec", file: "bentec.png", width: 1126, height: 153 },
+    { name: "Crompton", file: "crompton.webp", width: 220, height: 49 },
+    { name: "Halonix", file: "halonix.png", width: 159, height: 35 },
+  ],
+  [
+    { name: "Havells", file: "havells.svg", width: 117, height: 20 },
+    { name: "Starline", file: "starline.jpg", width: 90, height: 28 },
+    { name: "Surya", file: "surya.svg", width: 193, height: 41 },
+  ],
 ];
 
 const SPEED = 40;
 const VELOCITY_EASING = 12;
 const VELOCITY_EPSILON = 0.15;
-const TRANSITION_DISTANCE = 65;
-// Two groups remain available after wrapping, even on the widest rail.
-const LOGO_GROUPS = [0, 1, 2];
+
+// The second copy fills the rail while the first copy wraps.
+const LOGO_GROUPS = [0, 1];
 
 type LogoPosition = { element: HTMLElement; center: number; transferring: boolean };
 
@@ -38,9 +34,9 @@ function resetTransfer(logo: LogoPosition) {
   logo.transferring = false;
 }
 
-function transferAtPortal(logo: LogoPosition, offset: number, portalCenter: number, portalHalfWidth: number) {
+function transferAtPortal(logo: LogoPosition, offset: number, portalCenter: number, portalHalfWidth: number, transitionDistance: number) {
   const distance = Math.abs(logo.center - offset - portalCenter);
-  const progress = Math.max(0, Math.min(1, (distance - portalHalfWidth) / TRANSITION_DISTANCE));
+  const progress = Math.max(0, Math.min(1, (distance - portalHalfWidth) / transitionDistance));
   if (progress === 1) {
     resetTransfer(logo);
     return;
@@ -64,6 +60,7 @@ function connectRail(rail: HTMLElement, portal: HTMLElement) {
   let offset = 0;
   let portalCenter = 0;
   let portalHalfWidth = 0;
+  let transitionDistance = 0;
   let speed = SPEED;
   let hovered = rail.matches(":hover");
 
@@ -80,13 +77,15 @@ function connectRail(rail: HTMLElement, portal: HTMLElement) {
 
   function paint() {
     track.style.transform = `translate3d(${-offset}px, 0, 0)`;
-    logos.forEach((logo) => transferAtPortal(logo, offset, portalCenter, portalHalfWidth));
+    logos.forEach((logo) => transferAtPortal(logo, offset, portalCenter, portalHalfWidth, transitionDistance));
   }
 
   function measure() {
     logos.forEach(resetTransfer);
+    const previousSpan = span;
     span = groups[0].getBoundingClientRect().width;
-    if (span) offset %= span;
+    offset = previousSpan ? (offset / previousSpan) * span : span / 6;
+    transitionDistance = Math.min(65, span / 9);
     const gateway = portal.getBoundingClientRect();
     portalHalfWidth = gateway.width / 2;
     portalCenter = gateway.left + portalHalfWidth - aperture.getBoundingClientRect().left;
@@ -153,7 +152,6 @@ export function ClienteleRails() {
       if (motion.matches) {
         rails.forEach((rail) => rail.reset());
       } else if (visible && !document.hidden) {
-        rows.forEach((row) => { row.scrollLeft = 0; });
         rails.forEach((rail) => rail.measure());
         frame = requestAnimationFrame(tick);
       }
@@ -165,7 +163,6 @@ export function ClienteleRails() {
     resize.observe(scene);
     resize.observe(portal);
     rows.forEach((row) => resize.observe(row));
-    scene.querySelectorAll("[data-logo]").forEach((logo) => resize.observe(logo));
 
     const intersection = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
@@ -185,42 +182,40 @@ export function ClienteleRails() {
     };
   }, []);
 
-  const hasPlaceholders = clients.some((client) => !client.src);
-
   return (
-    <figure className={styles.figure}>
-      <div className={styles.scene} ref={sceneRef}>
-        <LogoRail direction="right" entries={clients} />
-        <LogoRail direction="left" entries={[...clients.slice(2), ...clients.slice(0, 2)]} />
-        <div className={styles.portal} ref={portalRef} aria-hidden="true">
-          <Image src="/images/clientele/gateway.svg" alt="" fill sizes="90px" />
-        </div>
+    <div className={styles.scene} ref={sceneRef} role="group" aria-label="Client logos">
+      <LogoRail direction="right" entries={clientRows[0]} />
+      <LogoRail direction="left" entries={clientRows[1]} />
+      <div className={styles.portal} ref={portalRef} aria-hidden="true">
+        <Image src="/images/clientele/gateway.svg" alt="" fill sizes="(max-width: 640px) 7vw, 80px" />
       </div>
-      {hasPlaceholders && <figcaption className={styles.caption}>Illustrative client logos</figcaption>}
-    </figure>
+    </div>
   );
 }
 
-function LogoRail({ direction, entries }: { direction: "right" | "left"; entries: ClientLogo[] }) {
+function LogoRail({ direction, entries }: { direction: "right" | "left"; entries: (typeof clientRows)[number] }) {
   return (
-    <div className={styles.rail} data-direction={direction} tabIndex={0} role="region" aria-label={direction === "right" ? "First client logo row" : "Second client logo row"}>
+    <div
+      className={styles.rail}
+      data-direction={direction}
+      tabIndex={0}
+      role="region"
+      aria-label={direction === "right" ? "First client logo row" : "Second client logo row"}
+    >
       <div className={styles.aperture} data-aperture>
         <div className={styles.track} data-track>
           {LOGO_GROUPS.map((group) => (
             <ul key={group} className={styles.logoGroup} data-logo-group role="list" aria-hidden={group > 0 || undefined}>
-              {entries.map(({ label, symbol: Symbol, src }, index) => (
-                <li className={styles.slot} key={label} data-center-gap={index === Math.ceil(entries.length / 2) || undefined}>
+              {entries.map(({ name, file, width, height }) => (
+                <li key={name} className={styles.logo}>
                   <div className={styles.mark} data-logo>
-                    <div className={styles.artwork}>
-                      {src ? (
-                        <Image className={styles.logoImage} src={src} alt={label} width={150} height={48} />
-                      ) : (
-                        <>
-                          <Symbol size={30} strokeWidth={2.7} aria-hidden="true" />
-                          <span>{label}</span>
-                        </>
-                      )}
-                    </div>
+                    <Image
+                      src={`/images/clientele/${file}`}
+                      alt={name}
+                      width={width}
+                      height={height}
+                      className={styles.logoImage}
+                    />
                   </div>
                 </li>
               ))}

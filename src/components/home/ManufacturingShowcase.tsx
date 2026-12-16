@@ -1,16 +1,17 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
-import { ButtonLink } from "../ui/ButtonLink";
-import { NotchCorner } from "../ui/NotchCorner";
-import { PRECISE_EASE, ScrollExpandShell, SplitLinesReveal } from "../ui/MotionPrimitives";
-import { SectionHeader } from "../ui/SectionHeader";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowLeft, ArrowRight, Cpu, Drill, Droplet, Factory, FlaskConical, Layers, Settings, ShieldCheck, SprayCan, Wrench } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { PRECISE_EASE } from "../ui/MotionPrimitives";
+import styles from "./ManufacturingShowcase.module.css";
 
 export const capabilities = [
   {
     name: "Pressure Die Casting",
+    Icon: Factory,
     tag: "Forming",
     description:
       "Pressure die casting of ADC-12 aluminium components, forming the structural housings and thermal fin geometry of DSS LED fixtures.",
@@ -18,6 +19,7 @@ export const capabilities = [
   },
   {
     name: "VMC & CNC Machining",
+    Icon: Cpu,
     tag: "Precision",
     description:
       "Vertical machining centre and CNC operations engineered for accurate seating faces, tolerances and repeatable fixture interfaces.",
@@ -25,6 +27,7 @@ export const capabilities = [
   },
   {
     name: "Tool Room",
+    Icon: Wrench,
     tag: "Tooling",
     description:
       "In-house tool room supporting die upkeep, holding fixtures and dedicated machining tooling across production runs.",
@@ -32,6 +35,7 @@ export const capabilities = [
   },
   {
     name: "Powder Coating",
+    Icon: SprayCan,
     tag: "Surface",
     description:
       "Controlled powder-coated surface finishing delivering consistent colour depth and protective coverage for outdoor luminaires.",
@@ -39,6 +43,7 @@ export const capabilities = [
   },
   {
     name: "Power Press",
+    Icon: Layers,
     tag: "Forming",
     description:
       "Dedicated power press infrastructure for pressed, blanked and formed brackets and ancillary sheet-metal parts.",
@@ -46,6 +51,7 @@ export const capabilities = [
   },
   {
     name: "Drilling & Tapping",
+    Icon: Drill,
     tag: "Machining",
     description:
       "Repeatable drilling and tapping operations preparing housings for stainless-steel fasteners, mounting clamps and cable glands.",
@@ -53,6 +59,7 @@ export const capabilities = [
   },
   {
     name: "Special Purpose Machines",
+    Icon: Settings,
     tag: "Automation",
     description:
       "Special purpose machines (SPM) tailored around dedicated repetitive operations for fixture-component consistency.",
@@ -60,6 +67,7 @@ export const capabilities = [
   },
   {
     name: "Pre-treatment",
+    Icon: Droplet,
     tag: "Surface",
     description:
       "Multi-stage surface preparation processes conditioning die-cast aluminium parts prior to protective coating application.",
@@ -67,6 +75,7 @@ export const capabilities = [
   },
   {
     name: "Research & Development",
+    Icon: FlaskConical,
     tag: "Engineering",
     description:
       "In-house research and development focused on practical fixture architectures, die design and housing refinements.",
@@ -74,6 +83,7 @@ export const capabilities = [
   },
   {
     name: "Product Inspection",
+    Icon: ShieldCheck,
     tag: "Verification",
     description:
       "Structured component and finished-fixture inspection checking dimensional accuracy, finish and build readiness.",
@@ -81,188 +91,124 @@ export const capabilities = [
   },
 ];
 
+function Waves() {
+  return (
+    <svg className={styles.waves} viewBox="0 0 1774 887" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M242 0H1774C1648 77 1577 44 1468 22C1201-30 1004 67 835 78C660 90 593-9 292 24Z" fill="#ffffff" opacity=".32" />
+      <path d="M242 0H1774C1648 77 1577 44 1468 22C1201-30 1004 67 835 78C660 90 593-9 292 24" fill="none" stroke="#ffffff" strokeWidth="2" opacity=".82" vectorEffect="non-scaling-stroke" />
+      <path d="M0 759C99 845 182 873 301 887H0Z" fill="#c5dafa" opacity=".65" />
+      <path d="M0 815C112 874 166 884 268 887H0Z" fill="#aed8fa" opacity=".46" />
+      <path d="M1774 236C1665 254 1640 347 1495 405C1379 454 1394 521 1516 529C1624 535 1680 575 1774 660Z" fill="#d1e8fc" opacity=".43" />
+      <path d="M1334 887C1512 872 1594 797 1774 823V887Z" fill="#c5e5fc" opacity=".57" />
+    </svg>
+  );
+}
+
 export function ManufacturingShowcase() {
   const [active, setActive] = useState(0);
-  const current = capabilities[active];
+  const list = useRef<HTMLOListElement>(null);
+  const reducedMotion = useReducedMotion();
+  const capability = capabilities[active];
+  const processNumber = String(active + 1).padStart(2, "0");
 
-  const step = (delta: number) => {
-    setActive((prev) => (prev + delta + capabilities.length) % capabilities.length);
-  };
+  useEffect(() => {
+    const rail = list.current;
+    const current = rail?.children[active];
+    if (!rail || !current || rail.scrollWidth <= rail.clientWidth) return;
+    const railBox = rail.getBoundingClientRect();
+    const itemBox = current.getBoundingClientRect();
+    if (itemBox.left >= railBox.left && itemBox.right <= railBox.right) return;
+    const shift = itemBox.left + itemBox.width / 2 - (railBox.left + railBox.width / 2);
+    rail.scrollBy({ left: shift, behavior: reducedMotion ? "instant" : "smooth" });
+  }, [active, reducedMotion]);
+
+  function step(delta: number) {
+    setActive((previous) => (previous + delta + capabilities.length) % capabilities.length);
+  }
 
   return (
-    <section aria-labelledby="manufacturing-title" className="py-6 lg:py-8">
-      <ScrollExpandShell className="relative isolate overflow-hidden rounded-[42px] bg-navy section-space text-white shadow-[0_54px_110px_-48px_rgba(16,8,120,0.72)] lg:rounded-[84px]">
-        {/* Top luminous cyan hairline crown */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-[15%] top-0 h-[2px] rounded-full bg-gradient-to-r from-transparent via-cyan to-transparent opacity-80"
-        />
-        <div aria-hidden="true" className="bg-technical-dark absolute inset-0 -z-10 opacity-55" />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-28 top-[10%] -z-10 size-[540px] rounded-full bg-[radial-gradient(closest-side,rgba(0,185,237,0.2),rgba(3,69,184,0.08)_60%,transparent)]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-36 -left-24 -z-10 size-[480px] rounded-full bg-[radial-gradient(closest-side,rgba(3,69,184,0.34),transparent)]"
-        />
-
-        <div className="container-dss">
-          <div className="section-heading-row flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
-            <SectionHeader
-              tone="dark"
-              eyebrow="Built with precision"
-              title={
-                <span id="manufacturing-title">
-                  <SplitLinesReveal lines={["Engineering Beyond", "the Ordinary."]} />
-                </span>
-              }
-            />
-            <div className="flex flex-wrap items-center gap-3 self-start lg:self-auto">
-              <div className="flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] p-1.5">
-                <button
-                  type="button"
-                  onClick={() => step(-1)}
-                  aria-label="Previous capability"
-                  className="inline-flex size-10 items-center justify-center rounded-full text-white/80 transition-colors hover:bg-cyan hover:text-navy"
-                >
-                  <ArrowLeft className="size-4" aria-hidden="true" />
-                </button>
-                <span className="px-2 font-sans text-[12px] font-semibold tabular-nums text-cyan">
-                  {String(active + 1).padStart(2, "0")}/{String(capabilities.length).padStart(2, "0")}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => step(1)}
-                  aria-label="Next capability"
-                  className="inline-flex size-10 items-center justify-center rounded-full text-white/80 transition-colors hover:bg-cyan hover:text-navy"
-                >
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </button>
-              </div>
-              <ButtonLink href="/manufacturing" variant="outline-light" arrow>
-                Explore Facility
-              </ButtonLink>
-            </div>
+    <section id="manufacturing-capabilities" aria-labelledby="manufacturing-title" className={styles.section}>
+      <Waves />
+      <div className={styles.layout}>
+        <header className={styles.header}>
+          <div className={styles.heading}>
+            <p className={styles.eyebrow}>Built with precision</p>
+            <h2 id="manufacturing-title">
+              Advanced Manufacturing <span>&amp; Processing Facilities</span>
+            </h2>
           </div>
-
-          <div className="section-content grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Shared-element sliding curved pill capability selector */}
-            <div className="lg:col-span-5">
-              <ol
-                className="no-scrollbar -mx-2 flex snap-x gap-2 overflow-x-auto px-2 pb-2 lg:mx-0 lg:grid lg:grid-cols-1 lg:gap-1.5 lg:overflow-visible lg:p-0"
-                aria-label="Manufacturing capabilities"
-              >
-                {capabilities.map((item, index) => {
-                  const selected = index === active;
-                  return (
-                    <li key={item.name} className="relative shrink-0 snap-start lg:shrink">
-                      <button
-                        type="button"
-                        aria-pressed={selected}
-                        onClick={() => setActive(index)}
-                        className={`relative z-10 flex w-full items-center gap-4 rounded-full px-5 py-3 text-left transition-colors duration-300 ${
-                          selected
-                            ? "text-white"
-                            : "bg-white/[0.035] text-white/62 hover:bg-white/[0.08] hover:text-white lg:bg-transparent"
-                        }`}
-                      >
-                        {selected && (
-                          <motion.span
-                            layoutId="active-mfg-capsule"
-                            transition={{ type: "spring", stiffness: 360, damping: 32 }}
-                            className="absolute inset-0 -z-10 rounded-full bg-brand shadow-[0_14px_30px_-14px_rgba(0,185,237,0.75)]"
-                          />
-                        )}
-                        <span
-                          className={`inline-flex size-7 shrink-0 items-center justify-center rounded-full font-sans text-[11px] font-bold tabular-nums transition-colors ${
-                            selected ? "bg-white/20 text-white" : "bg-white/[0.07] text-cyan/80"
-                          }`}
-                        >
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
-                        <span className="whitespace-nowrap font-display text-[clamp(15px,1.13vw,18px)] font-bold tracking-[-0.01em] lg:whitespace-normal">
-                          {item.name}
-                        </span>
-                        <span
-                          className={`ml-auto hidden rounded-full px-2.5 py-0.5 font-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] transition-opacity lg:inline-block ${
-                            selected ? "bg-white/15 text-white opacity-100" : "text-white/40 opacity-0"
-                          }`}
-                        >
-                          {item.tag}
-                        </span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ol>
+          <div className={styles.controls}>
+            <div className={styles.steps} role="group" aria-label="Browse manufacturing processes">
+              <button type="button" onClick={() => step(-1)} aria-label="Previous capability">
+                <ArrowLeft aria-hidden="true" />
+              </button>
+              <span className={styles.count}><strong>{processNumber}</strong>/{capabilities.length}</span>
+              <button type="button" onClick={() => step(1)} aria-label="Next capability">
+                <ArrowRight aria-hidden="true" />
+              </button>
             </div>
+            <Link href="/manufacturing" className={styles.facility}>
+              Explore Facility <span><ArrowRight aria-hidden="true" /></span>
+            </Link>
+          </div>
+        </header>
 
-            {/* Sculpted asymmetric viewport with circular radial iris-wipe crossfade */}
-            <div className="lg:col-span-7">
-              <div className="relative">
-                <div className="relative aspect-[4/3.1] overflow-hidden rounded-bl-[88px] rounded-br-[36px] rounded-tl-[36px] rounded-tr-[88px] bg-deep shadow-[0_40px_90px_-34px_rgba(0,0,0,0.65)] sm:rounded-tl-none lg:rounded-bl-[124px] lg:rounded-tr-[124px]">
-                  <AnimatePresence mode="sync" initial={false}>
-                    <motion.div
-                      key={`${current.name}-${active}`}
-                      initial={{ clipPath: "circle(0% at 88% 18%)", scale: 1.1 }}
-                      animate={{ clipPath: "circle(155% at 88% 18%)", scale: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.85, ease: PRECISE_EASE }}
-                      className="absolute inset-0"
-                    >
-                      <img
-                        src={current.image}
-                        alt={`${current.name} at DSS manufacturing facility`}
-                        loading="lazy"
-                        className="h-full w-full object-cover"
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-0 bg-gradient-to-t from-deep/92 via-navy/25 to-transparent"
-                      />
-                    </motion.div>
-                  </AnimatePresence>
+        <div className={styles.body}>
+          <ol ref={list} aria-label="Manufacturing capabilities" className={styles.processes}>
+            {capabilities.map(({ name, tag, Icon }, index) => {
+              const selected = index === active;
+              return (
+                <li key={name}>
+                  <button
+                    type="button"
+                    aria-pressed={selected}
+                    aria-controls="manufacturing-process"
+                    onClick={() => setActive(index)}
+                    className={styles.process}
+                  >
+                    <span className={styles.icon}><Icon aria-hidden="true" /></span>
+                    <span className={styles.processName}>{name}</span>
+                    {selected && <span className={styles.tag}>{tag}</span>}
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
 
-                  {/* Deeply curved bottom frosted caption capsule */}
-                  <div className="absolute inset-x-4 bottom-4 z-10 sm:inset-x-6 sm:bottom-6" aria-live="polite">
-                    <AnimatePresence mode="wait">
-                      <motion.div
-                        key={current.name}
-                        initial={{ opacity: 0, y: 18 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -12 }}
-                        transition={{ duration: 0.42, ease: PRECISE_EASE }}
-                        className="rounded-[28px] border border-white/15 bg-deep/72 p-6 backdrop-blur-md lg:p-7"
-                      >
-                        <div className="flex items-center gap-2 font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-cyan">
-                          <Sparkles className="size-3.5" aria-hidden="true" />
-                          {current.tag} · Stage {String(active + 1).padStart(2, "0")}
-                        </div>
-                        <h3 className="mt-2 text-h3 !text-white">{current.name}</h3>
-                        <p className="mt-2.5 max-w-[56ch] text-[clamp(14px,1.05vw,17px)] leading-[1.45] text-white/80">
-                          {current.description}
-                        </p>
-                      </motion.div>
-                    </AnimatePresence>
-                  </div>
+          <figure className={styles.figure}>
+            <div className={styles.stage}>
+              <span className={styles.unit}>{processNumber}. Process Unit</span>
+              <div className={styles.frame}>
+                <AnimatePresence initial={false}>
+                  <motion.div
+                    key={capability.image}
+                    className={styles.photo}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: reducedMotion ? 0 : 0.45, ease: PRECISE_EASE }}
+                  >
+                    <Image
+                      src={capability.image}
+                      alt=""
+                      fill
+                      sizes="(max-width: 759px) 95vw, 55vw"
+                      loading={active === 0 ? "eager" : "lazy"}
+                    />
+                  </motion.div>
+                </AnimatePresence>
+                <div id="manufacturing-process" className={styles.description} aria-live="polite" aria-atomic="true">
+                  <motion.div key={capability.name} initial={false} animate={{ opacity: [0.55, 1] }} transition={{ duration: reducedMotion ? 0 : 0.32 }}>
+                    <p className={styles.stageLabel}><span />{capability.tag} Stage {processNumber}</p>
+                    <h3>{capability.name}</h3>
+                    <p>{capability.description}</p>
+                  </motion.div>
                 </div>
-
-                {/* Carved dark-navy concave notch top-left holding clean capability index */}
-                <NotchCorner corner="top-left" fill="#100878" fillet={24} className="hidden sm:block">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-cyan/30 bg-deep px-4 py-1.5 font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-cyan">
-                    In-House Unit
-                  </span>
-                </NotchCorner>
               </div>
-
-              <p className="mt-4 pl-2 text-[12.5px] text-white/48">
-                Representative engineering imagery shown; official facility photographs can be substituted directly.
-              </p>
             </div>
-          </div>
+          </figure>
         </div>
-      </ScrollExpandShell>
+      </div>
     </section>
   );
 }

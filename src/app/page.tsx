@@ -4,12 +4,10 @@ import { CredibilityStrip } from "@/components/home/CredibilityStrip";
 import { AboutIntro } from "@/components/home/AboutIntro";
 import { AboutWhoWeAre } from "@/components/home/AboutWhoWeAre";
 import { ClienteleSection } from "@/components/home/ClienteleSection";
-import { PortfolioBento } from "@/components/home/PortfolioBento";
+import { HomeProductPortfolio } from "@/components/home/HomeProductPortfolio";
 import { FeaturedProducts } from "@/components/home/FeaturedProducts";
 import { IndustryShowcase } from "@/components/home/IndustryShowcase";
 import { ManufacturingShowcase } from "@/components/home/ManufacturingShowcase";
-import { EngineeringCallouts } from "@/components/home/EngineeringCallouts";
-import { VisionMissionSection } from "@/components/home/VisionMissionSection";
 import { BlogSection } from "@/components/home/BlogSection";
 import { CertificationStrip } from "@/components/home/CertificationStrip";
 import { FinalCta } from "@/components/home/FinalCta";
@@ -29,12 +27,10 @@ export default function HomePage() {
       <AboutIntro />
       <AboutWhoWeAre />
       <ClienteleSection />
-      <PortfolioBento />
+      <HomeProductPortfolio />
       <FeaturedProducts />
       <IndustryShowcase />
       <ManufacturingShowcase />
-      <EngineeringCallouts />
-      <VisionMissionSection />
       <BlogSection />
       <CertificationStrip />
       <FinalCta />

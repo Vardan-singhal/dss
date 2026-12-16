@@ -1,5 +1,5 @@
-import styles from "./ClienteleSection.module.css";
 import { ClienteleRails } from "./ClienteleRails";
+import styles from "./ClienteleSection.module.css";
 
 export function ClienteleSection() {
   return (

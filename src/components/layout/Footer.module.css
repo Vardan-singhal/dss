@@ -1,0 +1,47 @@
+.footer {
+  margin-top: clamp(2.5rem, 4vw, 4rem);
+}
+
+/* Shared homepage CTA + Footer container eliminates any gap and extends ice-blue continuously behind the wave. */
+:global(.site-flow-shell:has(#start-a-conversation)) {
+  background: linear-gradient(180deg, #ffffff 0%, #f0f7ff 70%, #e4f1ff 100%);
+}
+
+:global(.site-flow-shell:has(#start-a-conversation)) > .footer {
+  margin-top: calc(-1 * clamp(64px, 7.2vw, 118px));
+}
+
+.waveGlowPath {
+  animation: waveGlowPulse 8s ease-in-out infinite;
+}
+
+.waveShimmerPath {
+  stroke-dasharray: 280 1200;
+  animation: waveGlowTravel 12s linear infinite;
+}
+
+@keyframes waveGlowPulse {
+  0%,
+  100% {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+@keyframes waveGlowTravel {
+  0% {
+    stroke-dashoffset: 1480;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waveGlowPath,
+  .waveShimmerPath {
+    animation: none;
+  }
+}

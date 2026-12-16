@@ -6,7 +6,7 @@ export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
-  const staticPaths = ["/", "/about", "/products", "/manufacturing", "/quality", "/contact", "/privacy"];
+  const staticPaths = ["/", "/about", "/products", "/manufacturing", "/insights", "/quality", "/contact", "/privacy"];
 
   return [
     ...staticPaths.map((path) => ({ url: `${siteUrl}${path}`, lastModified })),
