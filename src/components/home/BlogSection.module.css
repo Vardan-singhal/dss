@@ -41,29 +41,6 @@
   color: var(--navy);
 }
 
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: .57em;
-  border: 1.5px solid #f9fcff;
-  border-radius: 99px;
-  padding: .55em 1.07em;
-  background: #cae6fecc;
-  font-size: clamp(11px, 1.05vw, 19px);
-  font-weight: 850;
-  line-height: 1.13;
-  text-transform: uppercase;
-}
-
-.eyebrow::before {
-  content: "";
-  flex: none;
-  width: .63em;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--blue);
-}
-
 .heading :is(h1, h2) {
   margin-top: clamp(12px, 2.65dvh, 28px);
   color: var(--navy);
@@ -304,7 +281,6 @@
   .heading { flex-wrap: nowrap; align-items: end; }
   .heading :is(h1, h2) { margin-top: 5px; font-size: clamp(26px, 5.7dvh, 35px); }
   .intro { margin-top: 4px; font-size: 12px; }
-  .eyebrow { font-size: 9px; }
   .cards,
   .section[data-archive="false"] .cards,
   .section[data-archive="true"] .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: row; gap: 8px; margin: 0; padding: 0; overflow: visible; }

@@ -1,4 +1,4 @@
-﻿.section {
+.section {
   --header-height: 80px;
   --gutter: clamp(32px, 5.1vw, 90px);
   --blue: #0754b8;
@@ -48,31 +48,6 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, .48fr);
   align-items: center;
   gap: 24px;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: .55em;
-  padding: .44em .95em;
-  border: 1px solid #83c7ff;
-  border-radius: 99px;
-  color: #0654ba;
-  background: linear-gradient(115deg, #e6f4ff, #f7fbff);
-  font-size: clamp(10px, 1.09vw, 19px);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: .065em;
-  text-transform: uppercase;
-}
-
-.eyebrow::before {
-  content: "";
-  flex: none;
-  width: .47em;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #0879e4;
 }
 
 .heading h2 {
@@ -154,14 +129,20 @@
   transition: scale .65s var(--ease);
 }
 
-.panel::after,
-.mobileDetails::after {
+.panel::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, #073b6e92, #10548822 39%, #185b8fbf 64%, #154971 91%);
+  background: linear-gradient(180deg, rgba(11, 48, 101, 0.44) 0%, rgba(7, 84, 184, 0.52) 50%, rgba(6, 26, 74, 0.86) 100%);
+  opacity: 1;
+  transition: opacity .45s var(--ease);
+}
+
+.panel:hover::after,
+.panel[data-open="true"]::after {
+  opacity: 0;
 }
 
 .trigger {
@@ -211,6 +192,7 @@
   letter-spacing: -.035em;
   line-height: 1.13;
   text-align: center;
+  text-shadow: 0 1px 4px #000d;
   transition: opacity .25s;
 }
 
@@ -256,7 +238,7 @@
   padding: clamp(10px, 1.45vw, 20px);
   border: 1px solid #ffffff38;
   border-radius: 20px;
-  background: #102f559e;
+  background: #000a;
   backdrop-filter: blur(8px);
 }
 
@@ -366,7 +348,6 @@
   .heading { grid-template-columns: minmax(0, 1fr) minmax(0, .65fr); }
   .heading h2 { margin-top: 6px; font-size: clamp(24px, 5.75dvh, 30px); }
   .heading h2::after { margin-top: 5px; }
-  .eyebrow { font-size: 10px; }
   .intro { align-self: center; margin: 0; font-size: 12px; }
   .panels { padding-inline: 0; gap: clamp(7px, 1.2vw, 15px); }
   .panel { min-height: 152px; }
@@ -380,5 +361,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .section :is(.panel, .photo, .label, .number, .expanded) { transition: none; }
+  .section :is(.panel, .photo, .label, .number, .expanded),
+  .panel::after { transition: none; }
 }

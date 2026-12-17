@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, MessageCircleMore } from "lucide-react";
 import { Reveal } from "../ui/Reveal";
 import styles from "./FinalCta.module.css";
+import pillStyles from "./HomeSectionPill.module.css";
 
 export function FinalCta() {
   return (
@@ -29,7 +30,7 @@ export function FinalCta() {
 
       <div className={`container-dss ${styles.inner}`}>
         <Reveal variant="fade" duration={0.75} className={styles.content}>
-          <p className={styles.eyebrow}>Start a Conversation</p>
+          <p className={pillStyles.pill}>Start a Conversation</p>
           <h2 id="cta-title">
             <span>Let’s Discuss Your</span>
             <span>

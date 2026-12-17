@@ -46,29 +46,6 @@
   z-index: 2;
 }
 
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: .58em;
-  padding: .43em 1.1em .43em .8em;
-  border: 1px solid #00b9edb3;
-  border-radius: 99px;
-  background: linear-gradient(112deg, #0088d43c, #031426);
-  font-size: clamp(11px, 1.12vw, 18px);
-  font-weight: 800;
-  line-height: 1.2;
-  text-transform: uppercase;
-}
-
-.eyebrow::before {
-  content: "";
-  width: .65em;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #00dafa;
-  box-shadow: 0 0 12px #00b9ed80;
-}
-
 .heading {
   margin: clamp(7px, .95dvh, 15px) 0 0;
   color: #fff;
@@ -478,7 +455,6 @@
 @media (min-width: 760px) and (max-height: 820px) {
   .section { --section-bottom: 12px; }
   .layout { padding-top: clamp(16px, 3.5dvh, 28px); }
-  .eyebrow { font-size: 12px; }
   .heading { font-size: clamp(30px, min(4.15vw, 5.8dvh), 46px); }
   .description { font-size: clamp(13px, 2.35dvh, 16px); }
   .tabs { margin-top: 12px; }
@@ -637,7 +613,6 @@
 @media (min-width: 600px) and (max-height: 500px) and (orientation: landscape) {
   .section { --section-bottom: 7px; }
   .layout { padding-top: 7px; }
-  .eyebrow { font-size: 10px; }
   .heading { font-size: clamp(22px, 5.8dvh, 28px); }
   .description { font-size: 12px; max-width: 55ch; }
   .description::before { display: none; }

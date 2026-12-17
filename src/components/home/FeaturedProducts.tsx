@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { enquiryHref, getCategory, productHref, products } from "@/lib/products";
 import styles from "./FeaturedProducts.module.css";
+import pillStyles from "./HomeSectionPill.module.css";
 
 const featured = [
   { slug: "sl-511", label: "LED Street Light Fixtures", Icon: UtilityPole, cutout: "/images/featured-products/sl-511.webp", scene: "/images/featured-products/night-highway.webp" },
@@ -115,7 +116,7 @@ export function FeaturedProducts() {
       <Ribbons id={id} />
       <div className={styles.layout}>
         <div className={styles.intro}>
-          <motion.p className={styles.eyebrow} variants={rise} initial="hidden" animate={entrance} custom={0}>
+          <motion.p className={pillStyles.pill} variants={rise} initial="hidden" animate={entrance} custom={0}>
             Our Products
           </motion.p>
           <h2 id="featured-products-title" className={styles.heading}>

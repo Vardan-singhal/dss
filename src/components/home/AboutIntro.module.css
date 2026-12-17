@@ -5,10 +5,7 @@
 .section::after {content:"";position:absolute;z-index:-1;bottom:-9%;left:-5%;width:43%;height:17%;border-radius:0 100% 0 0;background:linear-gradient(35deg,#d9eeff,#69baff);transform:rotate(6deg)}
 .inner {max-width:1800px;margin:auto;padding:clamp(22px,3vw,54px) 3.1% clamp(26px,3.8vw,66px);display:grid;grid-template-columns:minmax(0,28fr) minmax(0,72fr);gap:clamp(14px,1.5vw,28px);align-items:center;position:relative}
 .intro {grid-column:1/-1;width:41%;padding-left:1.6%;z-index:1}
-.label,.expertise>p {font-size:clamp(11px,.9vw,16px);font-weight:750;text-transform:uppercase;letter-spacing:.21em}
-.label {display:flex;align-items:center;gap:15px}
-.label::before {content:"";width:15px;height:17px;background:linear-gradient(145deg,#00caff,#0355ca);transform:skew(-35deg)}
-.label::after {content:"";height:1px;width:80px;background:linear-gradient(90deg,#3088e9,transparent)}
+.expertise>p {font-size:clamp(11px,.9vw,16px);font-weight:750;text-transform:uppercase;letter-spacing:.21em}
 .intro h2 {font-size:clamp(36px,3.6vw,65px);font-weight:800;line-height:1;letter-spacing:-.045em;margin:24px 0 14px;color:#081345}
 .intro h2 span {color:#064dbb}
 .intro h2::after,.card h4::after {content:"";display:block;width:85px;height:5px;margin-top:16px;border-radius:8px;background:linear-gradient(90deg,#062575,#00beff)}

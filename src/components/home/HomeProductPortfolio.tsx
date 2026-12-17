@@ -2,36 +2,37 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion, useInView, useMotionValue, useReducedMotion, useSpring, type Variants } from "framer-motion";
+import { AnimatePresence, motion, useInView, useReducedMotion, type Variants } from "framer-motion";
 import { ArrowRight, Building2, LampCeiling, LampWallUp, Route, Spotlight, Store, Sun, UtilityPole, Warehouse } from "lucide-react";
-import { useEffect, useId, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { categories, categoryHref, type CategorySlug } from "@/lib/products";
 import styles from "./HomeProductPortfolio.module.css";
+import pillStyles from "./HomeSectionPill.module.css";
 
 const applications = [
   {
     slug: "led-street-lights", title: "Urban Roads & Highways", titleLines: ["LED Street", "Light Fixtures"],
-    scene: "/images/industries/roads.jpg", alt: "Illuminated urban highway interchange at night",
+    scene: "/new%20images/LED-street-light-fixtures-poster.webp", alt: "Illuminated urban highway interchange at night",
     ProductIcon: UtilityPole, ApplicationIcon: Route,
   },
   {
     slug: "led-flood-lights", title: "Commercial Exteriors", titleLines: ["LED Flood", "Light Fixtures"],
-    scene: "/images/portfolio/commercial-facade.webp", alt: "Lighting beneath a glazed commercial building canopy",
+    scene: "/new%20images/LED-flood-light-fixtures-poster.webp", alt: "Wall-mounted floodlights illuminating a commercial building exterior at night",
     ProductIcon: LampWallUp, ApplicationIcon: Building2,
   },
   {
     slug: "solar-street-lights", title: "Outdoor Roads & Pathways", titleLines: ["Solar Street", "Light Fixtures"],
-    scene: "/images/industries/public.jpg", alt: "Lighting along a tree-lined outdoor road",
+    scene: "/new%20images/Solar-street-light-fixtures-poster.webp", alt: "Solar-powered streetlights illuminating a tree-lined road at dusk",
     ProductIcon: Sun, ApplicationIcon: Sun,
   },
   {
     slug: "highbay-lights", title: "Warehouses & Factories", titleLines: ["Highbay", "Light Fixtures"],
-    scene: "/images/industries/warehouse.jpg", alt: "High-level lighting in a steel-frame warehouse",
+    scene: "/new%20images/Highbay-light-fixtures-poster.webp", alt: "Suspended highbay lights illuminating a steel-frame warehouse",
     ProductIcon: LampCeiling, ApplicationIcon: Warehouse,
   },
   {
     slug: "cob-track-lights", title: "Commercial Interiors", titleLines: ["COB/Track", "Light Fixtures"],
-    scene: "/images/portfolio/retail-interior.webp", alt: "Track lighting over displays in a contemporary retail showroom",
+    scene: "/new%20images/COB-Track-light-fixtures-poster.webp", alt: "Ceiling-mounted track spotlights illuminating wooden display shelves",
     ProductIcon: Spotlight, ApplicationIcon: Store,
   },
 ] satisfies { slug: CategorySlug; title: string; titleLines: string[]; scene: string; alt: string; ProductIcon: typeof Route; ApplicationIcon: typeof Route }[];
@@ -66,14 +67,9 @@ export function HomeProductPortfolio() {
   const [interacting, setInteracting] = useState(false);
   const frameId = useId();
   const section = useRef<HTMLElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
   const inView = useInView(section, { amount: 0.25 });
   const entered = useInView(section, { once: true });
   const reducedMotion = useReducedMotion();
-  const pointerX = useMotionValue(0);
-  const pointerY = useMotionValue(0);
-  const x = useSpring(pointerX, { stiffness: 100, damping: 25 });
-  const y = useSpring(pointerY, { stiffness: 100, damping: 25 });
   const featured = fixtures[selected];
   const ApplicationIcon = featured.ApplicationIcon;
   const rotating = inView && !hovered && !focused && !interacting && !reducedMotion;
@@ -87,13 +83,6 @@ export function HomeProductPortfolio() {
     }, 6000);
     return () => window.clearInterval(timer);
   }, [rotating, selected]);
-
-  function trackPointer(event: PointerEvent<HTMLDivElement>) {
-    if (reducedMotion || event.pointerType !== "mouse" || !stage.current) return;
-    const rect = stage.current.getBoundingClientRect();
-    pointerX.set(((event.clientX - rect.left) / rect.width - 0.5) * 12);
-    pointerY.set(((event.clientY - rect.top) / rect.height - 0.5) * 8);
-  }
 
   return (
     <section
@@ -112,7 +101,7 @@ export function HomeProductPortfolio() {
     >
       <div className={styles.upper}>
         <div className={styles.intro}>
-          <motion.p className={styles.eyebrow} variants={reveal} animate={entrance} initial="hidden" custom={0}>
+          <motion.p className={pillStyles.pill} variants={reveal} animate={entrance} initial="hidden" custom={0}>
             Our Solutions
           </motion.p>
           <h2 id="portfolio-title" className={styles.heading}>
@@ -131,12 +120,7 @@ export function HomeProductPortfolio() {
           </motion.div>
         </div>
 
-        <div
-          ref={stage}
-          className={styles.stage}
-          onPointerMove={trackPointer}
-          onPointerLeave={() => { pointerX.set(0); pointerY.set(0); }}
-        >
+        <div className={styles.stage}>
           <div className={styles.backplates} aria-hidden="true" />
           <svg className={styles.definitions} aria-hidden="true">
             <defs>
@@ -165,9 +149,7 @@ export function HomeProductPortfolio() {
                   exit={{ opacity: 0 }}
                   transition={{ duration, ease }}
                 >
-                  <motion.div className={styles.sceneImage} style={{ x, y }}>
-                    <Image src={featured.scene} alt={featured.alt} fill sizes="(max-width: 699px) 100vw, 65vw" loading={selected === 0 ? "lazy" : "eager"} />
-                  </motion.div>
+                  <Image src={featured.scene} alt={featured.alt} fill sizes="(max-width: 699px) 100vw, 65vw" loading={selected === 0 ? "lazy" : "eager"} />
                 </motion.div>
               </AnimatePresence>
             </div>

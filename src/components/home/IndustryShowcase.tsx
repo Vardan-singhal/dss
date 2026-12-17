@@ -5,12 +5,13 @@ import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import { ArrowUpRight, Building2, Factory, Footprints, Route, Users, Warehouse, X } from "lucide-react";
 import styles from "./IndustryShowcase.module.css";
+import pillStyles from "./HomeSectionPill.module.css";
 
 const applications = [
   {
     name: "Roads & Highways",
     description: "Street and highway lighting fixtures engineered for roadways, arterial corridors and express routes.",
-    image: "/images/featured-products/night-highway.webp",
+    image: "/new%20images/Roads-and-highways.webp",
     Icon: Route,
     href: "/products/led-street-lights",
     family: "LED Street Lights",
@@ -18,7 +19,7 @@ const applications = [
   {
     name: "Industrial Facilities",
     description: "Durable die-cast illumination suited for manufacturing plants, processing lines and yards.",
-    image: "/images/industries/manufacturing-hall.webp",
+    image: "/new%20images/industrial.webp",
     Icon: Factory,
     href: "/products/highbay-lights",
     family: "Highbay & Flood",
@@ -26,7 +27,7 @@ const applications = [
   {
     name: "Warehouses",
     description: "Focused high bay fixtures built for storage aisles, distribution centres and loading zones.",
-    image: "/images/industries/warehouse-aisle.webp",
+    image: "/new%20images/warehouses.webp",
     Icon: Warehouse,
     href: "/products/highbay-lights",
     family: "Highbay Lights",
@@ -34,7 +35,7 @@ const applications = [
   {
     name: "Sports Infrastructure",
     description: "Multi-series flood lighting configurations supporting sports grounds, courts and training arenas.",
-    image: "/images/industries/sports.jpg",
+    image: "/new%20images/sports-infrastructure.webp",
     Icon: Footprints,
     href: "/products/led-flood-lights",
     family: "LED Flood Lights",
@@ -42,7 +43,7 @@ const applications = [
   {
     name: "Commercial Spaces",
     description: "Clean COB and track lighting fixtures crafted for modern commercial interiors and retail spaces.",
-    image: "/images/portfolio/commercial-facade.webp",
+    image: "/new%20images/Commercial-spaces.webp",
     Icon: Building2,
     href: "/products/cob-track-lights",
     family: "COB / Track Lights",
@@ -50,7 +51,7 @@ const applications = [
   {
     name: "Public Infrastructure",
     description: "Solar and mains-powered luminaires serving civic pathways, parks and municipal environments.",
-    image: "/images/industries/public.jpg",
+    image: "/new%20images/Public-infrastructure.webp",
     Icon: Users,
     href: "/products/solar-street-lights",
     family: "Solar Street Lights",
@@ -79,7 +80,7 @@ export function IndustryShowcase() {
       <div className={styles.layout}>
         <header className={styles.heading}>
           <div>
-            <p className={styles.eyebrow}>Where our fixtures make a difference</p>
+            <p className={pillStyles.pill}>Where our fixtures make a difference</p>
             <h2 id="industries-title">
               Where Our Fixtures <span>Make a Difference</span>
             </h2>

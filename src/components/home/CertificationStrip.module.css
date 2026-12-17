@@ -45,31 +45,6 @@
   padding-inline: clamp(0px, 1.8vw, 35px) clamp(0px, 1vw, 22px);
 }
 
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: .8em;
-  padding: .45em .8em;
-  border: 1px solid #abd7fe;
-  border-radius: 99px;
-  color: #0552c6;
-  background: #e3f3ff8f;
-  font-size: clamp(11px, 1.05vw, 20px);
-  font-weight: 850;
-  letter-spacing: .11em;
-  line-height: 1.15;
-  text-transform: uppercase;
-}
-
-.eyebrow::before {
-  content: "";
-  flex: none;
-  width: .45em;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #087dfb;
-}
-
 .heading h2 {
   margin-top: clamp(11px, 2.5dvh, 28px);
   color: var(--navy);
@@ -275,7 +250,6 @@
   .heading h2 { margin-top: 6px; font-size: clamp(23px, 5.7dvh, 34px); }
   .heading h2::after { margin-top: 5px; }
   .intro { margin-top: 5px; font-size: 12px; }
-  .eyebrow { font-size: 10px; }
   .link { margin-bottom: 0; padding-left: .9em; font-size: 11px; }
   .cards { gap: clamp(7px, 1.5vw, 17px); }
   .card { min-height: clamp(99px, 26dvh, 142px); padding-block: 7px; }

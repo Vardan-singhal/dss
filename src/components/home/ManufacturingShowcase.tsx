@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { manufacturingShowcase as capabilities } from "@/lib/manufacturing";
 import { PRECISE_EASE } from "../ui/MotionPrimitives";
 import styles from "./ManufacturingShowcase.module.css";
+import pillStyles from "./HomeSectionPill.module.css";
 
 function Waves() {
   return (
@@ -50,7 +51,7 @@ export function ManufacturingShowcase() {
       <div className={styles.layout}>
         <header className={styles.header}>
           <div className={styles.heading}>
-            <p className={styles.eyebrow}>Built with precision</p>
+            <p className={pillStyles.pill}>Built with precision</p>
             <h2 id="manufacturing-title">
               Advanced Manufacturing <span>&amp; Processing Facilities</span>
             </h2>

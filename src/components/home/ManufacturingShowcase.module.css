@@ -41,30 +41,6 @@
 
 .heading { min-width: 0; }
 
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: .72em;
-  padding: .64em 1.15em;
-  border-radius: 99px;
-  background: #ecf8ffc9;
-  color: #035ccf;
-  font-size: clamp(10px, .9vw, 16px);
-  font-weight: 850;
-  letter-spacing: .1em;
-  line-height: 1.15;
-  text-transform: uppercase;
-}
-
-.eyebrow::before {
-  content: "";
-  flex: none;
-  width: .68em;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #00a8f2;
-}
-
 .heading h2 {
   margin-top: clamp(10px, 2.45dvh, 26px);
   color: var(--navy);
@@ -350,7 +326,6 @@
 
 @media (min-width: 760px) and (max-height: 560px) {
   .layout { padding-block: 9px; }
-  .eyebrow { font-size: 9px; padding-block: .45em; }
   .heading h2 { font-size: clamp(21px, 4.8dvh, 32px); margin-top: 5px; }
   .heading h2::after { margin-top: 4px; }
   .body { margin-top: 8px; }

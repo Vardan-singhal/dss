@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, Cog, Factory, Layers, Lightbulb, MapPin } from "lucide-react";
 import { categories, categoryHref } from "@/lib/products";
 import s from "./AboutIntro.module.css";
+import pillStyles from "./HomeSectionPill.module.css";
 
 const order = ["led-flood-lights", "solar-street-lights", "highbay-lights", "led-street-lights", "cob-track-lights"];
 const products = [...categories].sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
@@ -12,12 +13,12 @@ export function AboutIntro() {
     <section className={s.section} aria-labelledby="about-title">
       <div className={s.inner}>
         <div className={s.intro}>
-          <p className={s.label}>About us</p>
+          <p className={pillStyles.pill}>About us</p>
           <h2 id="about-title">Darshan Singh<br />Auto <span>Pvt. Ltd.</span></h2>
           <p>We manufacture LED lighting fixtures and pressure die-casting components in Rai, Sonipat. From die casting and CNC machining to finishing and inspection, our integrated capabilities support industrial and infrastructure requirements.</p>
         </div>
         <div className={s.visual}>
-          <div className={s.photo}><div className={s.photoSurface}><Image src="/images/industries/warehouse.jpg" alt="Lighting inside an industrial warehouse" fill sizes="60vw" /></div></div>
+          <div className={s.photo}><div className={s.photoSurface}><Image src="/new%20images/Highbay-light-fixtures-poster.webp" alt="Lighting inside an industrial warehouse" fill sizes="60vw" /></div></div>
           <div className={s.facts}>
             <div><Lightbulb /><p>Specialising in<strong>LED fixtures</strong></p></div>
             <div><MapPin /><p>Based in<strong>Rai, Sonipat</strong></p></div>

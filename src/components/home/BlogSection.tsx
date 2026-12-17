@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { insightTopics } from "@/lib/insights";
 import styles from "./BlogSection.module.css";
+import pillStyles from "./HomeSectionPill.module.css";
 
 export function BlogSection({ archive = false }: { archive?: boolean }) {
   const Heading = archive ? "h1" : "h2";
@@ -17,7 +18,7 @@ export function BlogSection({ archive = false }: { archive?: boolean }) {
       <div className={styles.layout}>
         <header className={styles.heading}>
           <div>
-            <p className={styles.eyebrow}>Insights &amp; Blogs</p>
+            <p className={pillStyles.pill}>Insights &amp; Blogs</p>
             <Heading id="blogs-title">Knowledge &amp; Insights</Heading>
             <p className={styles.intro}>Technical guides, manufacturing insights and product updates from our experts.</p>
           </div>

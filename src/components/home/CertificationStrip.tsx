@@ -1,6 +1,7 @@
 ﻿import Link from "next/link";
 import { ArrowUpRight, Droplets, ShieldCheck } from "lucide-react";
 import styles from "./CertificationStrip.module.css";
+import pillStyles from "./HomeSectionPill.module.css";
 
 const certifications = [
   { name: "ISO 9001:2015", Icon: ShieldCheck },
@@ -19,7 +20,7 @@ export function CertificationStrip() {
 
         <header className={styles.heading}>
           <div>
-            <p className={styles.eyebrow}>Certifications</p>
+            <p className={pillStyles.pill}>Certifications</p>
             <h2 id="quality-title">Our Quality <span>Certifications</span></h2>
             <p className={styles.intro}>
               International standards and product conformity marks that support safety, reliability and lasting performance.

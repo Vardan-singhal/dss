@@ -1,6 +1,5 @@
 import Image from "next/image";
 import {
-  Building2,
   CheckCircle2,
   Eye,
   Gem,
@@ -14,6 +13,7 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 import s from "./AboutWhoWeAre.module.css";
+import pillStyles from "./HomeSectionPill.module.css";
 
 const values = [
   "Integrity in everything we do",
@@ -191,12 +191,7 @@ export function AboutWhoWeAre() {
       <div className={s.inner}>
         {/* Area 1 – Section Introduction */}
         <div className="mx-auto max-w-4xl text-center">
-          <div className={s.eyebrowRow}>
-            <span aria-hidden="true" className={s.eyebrowLineLeft} />
-            <span aria-hidden="true" className={s.eyebrowGem} />
-            <span className={s.eyebrowText}>Who We Are</span>
-            <span aria-hidden="true" className={s.eyebrowLineRight} />
-          </div>
+          <p className={pillStyles.pill}>Who We Are</p>
 
           <h2 id="who-we-are-title" className={s.mainHeading}>
             Driven by People. Guided by <span className={s.purposeHighlight}>Purpose.</span>
@@ -209,7 +204,7 @@ export function AboutWhoWeAre() {
 
         {/* Area 2 – Symmetrical 3-Column x 2-Row Composition */}
         <div className={s.stage}>
-          {/* Central Circular "Our People" Composition */}
+          {/* Central circular facility photo */}
           <div
             className={`${s.medallionCol} order-1 md:col-span-2 lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:row-span-2`}
           >
@@ -242,49 +237,16 @@ export function AboutWhoWeAre() {
               <circle cx="438" cy="354" r="6.5" fill="#eaf6ff" />
             </svg>
 
-            {/* Inner circular photo + curved navy bottom overlay */}
+            {/* Inner circular photo */}
             <div className={s.medallionInnerRing}>
               <div className={s.medallionPhotoWrap}>
                 <Image
-                  src="/images/factory.jpg"
+                  src="/images/who-we-are-facility.webp"
                   alt="Darshan Singh Auto Pvt. Ltd. manufacturing facility"
                   fill
                   sizes="(max-width: 768px) 310px, 430px"
                   className="object-cover object-top"
                 />
-
-                {/* Convex curved deep-blue overlay clipped inside circle */}
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 430 230"
-                  preserveAspectRatio="none"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[53%] w-full"
-                >
-                  <defs>
-                    <linearGradient id="who-dome-fill" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stopColor="#075bb5" stopOpacity="0.93" />
-                      <stop offset="55%" stopColor="#06376b" stopOpacity="0.97" />
-                      <stop offset="100%" stopColor="#032448" stopOpacity="1" />
-                    </linearGradient>
-                  </defs>
-                  <path d="M 0 64 Q 215 -18 430 64 L 430 230 L 0 230 Z" fill="url(#who-dome-fill)" />
-                  <path d="M 0 64 Q 215 -18 430 64" fill="none" stroke="#00d4f5" strokeWidth="2.4" />
-                </svg>
-
-                <div className={s.medallionOverlay}>
-                  <Building2
-                    className="mb-1.5 size-7 text-[#eaf6ff] lg:size-8"
-                    strokeWidth={1.65}
-                    aria-hidden="true"
-                  />
-                  <p className={s.medallionTitle}>Our People</p>
-                  <span className={s.medallionRule} aria-hidden="true" />
-                  <p className={s.medallionSubtitle}>
-                    The Strength
-                    <br />
-                    Behind Our Progress
-                  </p>
-                </div>
               </div>
             </div>
           </div>
