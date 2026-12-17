@@ -11,6 +11,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT.parent / 'Catalogue' / 'DSS CATALOGUE 2025.pdf'
 DEST = ROOT / 'public' / 'images'
+WEBP_SIZE_LIMIT = 100_000
 # Original embedded image references, verified against the catalogue pages.
 ASSETS = {
     'hero-street-light': 136, 'solar-street-light': 247,
@@ -47,10 +48,21 @@ def main():
             canvas = Image.new('RGB', (image.width + 40, image.height + 40), 'white')
             canvas.paste(image, (20, 20))
             image = canvas
-        target = DEST / f'{name}.jpg'
+        target = DEST / f'{name}.webp'
         target.parent.mkdir(parents=True, exist_ok=True)
-        image.save(target, quality=92, optimize=True)
-        manifest.append({'file': f'/images/{name}.jpg', 'source': SOURCE.name,
+        with io.BytesIO() as buffer:
+            image.save(buffer, format='WEBP', lossless=True, method=6)
+            if buffer.tell() >= WEBP_SIZE_LIMIT:
+                for quality in range(95, 19, -5):
+                    buffer.seek(0)
+                    buffer.truncate()
+                    image.save(buffer, format='WEBP', quality=quality, method=6)
+                    if buffer.tell() < WEBP_SIZE_LIMIT:
+                        break
+            if buffer.tell() >= WEBP_SIZE_LIMIT:
+                raise ValueError(f'{name} does not fit the WebP size limit')
+            target.write_bytes(buffer.getvalue())
+        manifest.append({'file': f'/images/{name}.webp', 'source': SOURCE.name,
                          'pdfPage': page.number + 1, 'imageReference': xref,
                          'width': image.width, 'height': image.height})
     (DEST / 'catalogue-sources.json').write_text(json.dumps(manifest, indent=2) + '\n')

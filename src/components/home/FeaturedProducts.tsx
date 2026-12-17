@@ -12,9 +12,9 @@ import pillStyles from "./HomeSectionPill.module.css";
 const featured = [
   { slug: "sl-511", label: "LED Street Light Fixtures", Icon: UtilityPole, cutout: "/images/featured-products/sl-511.webp", scene: "/images/featured-products/night-highway.webp" },
   { slug: "standard-street", label: "Standard Street Light Fixtures", Icon: LampWallUp, cutout: "/images/featured-products/standard-street.webp", scene: "/images/featured-products/city-street.webp" },
-  { slug: "ssl-series", label: "Solar Street Light Fixtures", Icon: Sun, cutout: "/images/portfolio/solar-street-light.webp", scene: "/images/industries/public.jpg" },
+  { slug: "ssl-series", label: "Solar Street Light Fixtures", Icon: Sun, cutout: "/images/portfolio/solar-street-light.webp", scene: "/images/industries/public.webp" },
   { slug: "gm-series", label: "LED Flood Light Fixtures", Icon: RectangleHorizontal, cutout: "/images/featured-products/gm-series.webp", scene: "/images/portfolio/commercial-facade.webp" },
-  { slug: "highbay-fixtures", label: "Highbay Light Fixtures", Icon: Layers, cutout: "/images/portfolio/highbay.webp", scene: "/images/industries/warehouse.jpg" },
+  { slug: "highbay-fixtures", label: "Highbay Light Fixtures", Icon: Layers, cutout: "/images/portfolio/highbay.webp", scene: "/images/industries/warehouse.webp" },
   { slug: "cob-track-fixtures", label: "COB / Track Light Fixtures", Icon: Spotlight, cutout: "/images/portfolio/cob-track.webp", scene: "/images/portfolio/retail-interior.webp" },
 ].map((entry) => {
   const product = products.find(({ slug }) => slug === entry.slug)!;

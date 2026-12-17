@@ -6,14 +6,14 @@ import styles from "./ClienteleSection.module.css";
 
 const clientRows = [
   [
-    { name: "Bentec", file: "bentec.png", width: 1126, height: 153 },
+    { name: "Bentec", file: "bentec.webp", width: 1126, height: 153 },
     { name: "Crompton", file: "crompton.webp", width: 220, height: 49 },
-    { name: "Halonix", file: "halonix.png", width: 159, height: 35 },
+    { name: "Halonix", file: "halonix.webp", width: 159, height: 35 },
   ],
   [
-    { name: "Havells", file: "havells.svg", width: 117, height: 20 },
-    { name: "Starline", file: "starline.jpg", width: 90, height: 28 },
-    { name: "Surya", file: "surya.svg", width: 193, height: 41 },
+    { name: "Havells", file: "havells.webp", width: 468, height: 81 },
+    { name: "Starline", file: "starline.webp", width: 90, height: 28 },
+    { name: "Surya", file: "surya.webp", width: 193, height: 41 },
   ],
 ];
 
@@ -187,7 +187,7 @@ export function ClienteleRails() {
       <LogoRail direction="right" entries={clientRows[0]} />
       <LogoRail direction="left" entries={clientRows[1]} />
       <div className={styles.portal} ref={portalRef} aria-hidden="true">
-        <Image src="/images/clientele/gateway.svg" alt="" fill sizes="(max-width: 640px) 7vw, 80px" />
+        <Image src="/images/clientele/gateway.webp" alt="" fill sizes="(max-width: 640px) 7vw, 80px" />
       </div>
     </div>
   );

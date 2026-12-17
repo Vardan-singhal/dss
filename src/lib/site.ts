@@ -4,7 +4,9 @@ export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:300
 export const company = {
   legalName: "Darshan Singh Auto Pvt. Ltd.",
   shortName: "DSS",
-  logo: "/logo/transparent.png",
+  logo: "/logo/transparent.webp",
+  logoWidth: 640,
+  logoHeight: 273,
   description:
     "Darshan Singh Auto Pvt. Ltd. (DSS), based in Rai, Sonipat, specialises in LED lighting fixtures and pressure die-casting components, with integrated in-house manufacturing from die casting and machining to finishing and inspection.",
   address: {

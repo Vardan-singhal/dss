@@ -7,8 +7,8 @@ export function Logo({ tone = "dark", className = "" }: { tone?: "dark" | "light
       <Image
         src={company.logo}
         alt="DSS — Darshan Singh Auto Pvt. Ltd."
-        width={1919}
-        height={820}
+        width={company.logoWidth}
+        height={company.logoHeight}
         sizes={tone === "light" ? "192px" : "(min-width: 640px) 144px, 128px"}
         preload={tone === "dark"}
         className={tone === "light" ? "h-auto w-48 object-contain" : "h-auto w-32 object-contain sm:w-36"}

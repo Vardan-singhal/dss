@@ -1,6 +1,6 @@
 [
   {
-    "file": "/images/hero-street-light.jpg",
+    "file": "/images/hero-street-light.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 7,
     "imageReference": 136,
@@ -8,7 +8,7 @@
     "height": 303
   },
   {
-    "file": "/images/solar-street-light.jpg",
+    "file": "/images/solar-street-light.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 11,
     "imageReference": 247,
@@ -16,7 +16,7 @@
     "height": 266
   },
   {
-    "file": "/images/flood-light.jpg",
+    "file": "/images/flood-light.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 13,
     "imageReference": 289,
@@ -24,7 +24,7 @@
     "height": 259
   },
   {
-    "file": "/images/highbay.jpg",
+    "file": "/images/highbay.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 19,
     "imageReference": 423,
@@ -32,7 +32,7 @@
     "height": 248
   },
   {
-    "file": "/images/cob-track.jpg",
+    "file": "/images/cob-track.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 19,
     "imageReference": 427,
@@ -40,7 +40,7 @@
     "height": 279
   },
   {
-    "file": "/images/standard-street.jpg",
+    "file": "/images/standard-street.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 5,
     "imageReference": 80,
@@ -48,7 +48,7 @@
     "height": 312
   },
   {
-    "file": "/images/eco-street.jpg",
+    "file": "/images/eco-street.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 8,
     "imageReference": 158,
@@ -56,7 +56,7 @@
     "height": 270
   },
   {
-    "file": "/images/dob-street.jpg",
+    "file": "/images/dob-street.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 10,
     "imageReference": 222,
@@ -64,7 +64,7 @@
     "height": 271
   },
   {
-    "file": "/images/sl-511.jpg",
+    "file": "/images/sl-511.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 9,
     "imageReference": 167,
@@ -72,7 +72,7 @@
     "height": 268
   },
   {
-    "file": "/images/sl-512.jpg",
+    "file": "/images/sl-512.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 9,
     "imageReference": 177,
@@ -80,7 +80,7 @@
     "height": 258
   },
   {
-    "file": "/images/sl-513.jpg",
+    "file": "/images/sl-513.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 9,
     "imageReference": 189,
@@ -88,7 +88,7 @@
     "height": 260
   },
   {
-    "file": "/images/sl-514.jpg",
+    "file": "/images/sl-514.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 9,
     "imageReference": 201,
@@ -96,7 +96,7 @@
     "height": 271
   },
   {
-    "file": "/images/gm-series.jpg",
+    "file": "/images/gm-series.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 14,
     "imageReference": 317,
@@ -104,7 +104,7 @@
     "height": 183
   },
   {
-    "file": "/images/locking-series.jpg",
+    "file": "/images/locking-series.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 15,
     "imageReference": 337,
@@ -112,7 +112,7 @@
     "height": 201
   },
   {
-    "file": "/images/diamond-series.jpg",
+    "file": "/images/diamond-series.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 16,
     "imageReference": 356,
@@ -120,7 +120,7 @@
     "height": 232
   },
   {
-    "file": "/images/miami-series.jpg",
+    "file": "/images/miami-series.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 16,
     "imageReference": 364,
@@ -128,7 +128,7 @@
     "height": 190
   },
   {
-    "file": "/images/star-series.jpg",
+    "file": "/images/star-series.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 17,
     "imageReference": 381,
@@ -136,7 +136,7 @@
     "height": 198
   },
   {
-    "file": "/images/dob-linear-series.jpg",
+    "file": "/images/dob-linear-series.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 18,
     "imageReference": 402,
@@ -144,7 +144,7 @@
     "height": 176
   },
   {
-    "file": "/images/dob-hybrid-series.jpg",
+    "file": "/images/dob-hybrid-series.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 18,
     "imageReference": 404,
@@ -152,7 +152,7 @@
     "height": 156
   },
   {
-    "file": "/images/factory.jpg",
+    "file": "/images/factory.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 3,
     "imageReference": 35,
@@ -160,7 +160,7 @@
     "height": 299
   },
   {
-    "file": "/images/diecast.jpg",
+    "file": "/images/diecast.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 2,
     "imageReference": 11,
@@ -168,7 +168,7 @@
     "height": 128
   },
   {
-    "file": "/images/cnc.jpg",
+    "file": "/images/cnc.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 2,
     "imageReference": 10,
@@ -176,7 +176,7 @@
     "height": 129
   },
   {
-    "file": "/images/powder-coating.jpg",
+    "file": "/images/powder-coating.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 2,
     "imageReference": 12,
@@ -184,7 +184,7 @@
     "height": 128
   },
   {
-    "file": "/images/inspection.jpg",
+    "file": "/images/inspection.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 2,
     "imageReference": 15,
@@ -192,7 +192,7 @@
     "height": 128
   },
   {
-    "file": "/images/manufacturing/power-press.jpg",
+    "file": "/images/manufacturing/power-press.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 2,
     "imageReference": 13,
@@ -200,7 +200,7 @@
     "height": 128
   },
   {
-    "file": "/images/manufacturing/drilling.jpg",
+    "file": "/images/manufacturing/drilling.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 2,
     "imageReference": 8,
@@ -208,7 +208,7 @@
     "height": 154
   },
   {
-    "file": "/images/manufacturing/special-purpose-machines.jpg",
+    "file": "/images/manufacturing/special-purpose-machines.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 2,
     "imageReference": 31,
@@ -216,7 +216,7 @@
     "height": 128
   },
   {
-    "file": "/images/manufacturing/vmc-detail.jpg",
+    "file": "/images/manufacturing/vmc-detail.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 2,
     "imageReference": 14,
@@ -224,7 +224,7 @@
     "height": 128
   },
   {
-    "file": "/images/industries/roads.jpg",
+    "file": "/images/industries/roads.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 7,
     "imageReference": 125,
@@ -232,7 +232,7 @@
     "height": 465
   },
   {
-    "file": "/images/industries/industrial.jpg",
+    "file": "/images/industries/industrial.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 14,
     "imageReference": 302,
@@ -240,7 +240,7 @@
     "height": 194
   },
   {
-    "file": "/images/industries/warehouse.jpg",
+    "file": "/images/industries/warehouse.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 19,
     "imageReference": 419,
@@ -248,7 +248,7 @@
     "height": 276
   },
   {
-    "file": "/images/industries/sports.jpg",
+    "file": "/images/industries/sports.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 18,
     "imageReference": 408,
@@ -256,7 +256,7 @@
     "height": 460
   },
   {
-    "file": "/images/industries/commercial.jpg",
+    "file": "/images/industries/commercial.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 15,
     "imageReference": 324,
@@ -264,7 +264,7 @@
     "height": 294
   },
   {
-    "file": "/images/industries/public.jpg",
+    "file": "/images/industries/public.webp",
     "source": "DSS CATALOGUE 2025.pdf",
     "pdfPage": 8,
     "imageReference": 151,

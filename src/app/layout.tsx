@@ -21,8 +21,8 @@ export const metadata: Metadata = {
   description: company.description,
   applicationName: "DSS",
   icons: {
-    icon: { url: company.logo, type: "image/png" },
-    apple: { url: company.logo, type: "image/png" },
+    icon: { url: company.logo, type: "image/webp" },
+    apple: { url: company.logo, type: "image/webp" },
   },
   keywords: [
     "LED lighting fixtures manufacturer",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     url: siteUrl,
     title: "DSS | Engineered LED Lighting & Pressure Die-Casting",
     description: company.description,
-    images: [{ url: company.logo, width: 1919, height: 820, alt: company.legalName }],
+    images: [{ url: company.logo, width: company.logoWidth, height: company.logoHeight, alt: company.legalName }],
   },
   robots: { index: true, follow: true },
 };
