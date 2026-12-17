@@ -18,8 +18,8 @@ export function BlogSection({ archive = false }: { archive?: boolean }) {
       <div className={styles.layout}>
         <header className={styles.heading}>
           <div>
-            <p className={pillStyles.pill}>Insights &amp; Blogs</p>
-            <Heading id="blogs-title">Knowledge &amp; Insights</Heading>
+            <p className={pillStyles.pill}>Blogs</p>
+            <Heading id="blogs-title">Knowledge &amp; Blogs</Heading>
             <p className={styles.intro}>Technical guides, manufacturing insights and product updates from our experts.</p>
           </div>
           {!archive && (
@@ -29,7 +29,7 @@ export function BlogSection({ archive = false }: { archive?: boolean }) {
           )}
         </header>
 
-        <ul className={styles.cards} aria-label="Insights and blogs">
+        <ul className={styles.cards} aria-label="Blogs">
           {insightTopics.map(({ slug, category, tag, title, excerpt, image, imageAlt, href, linkLabel, Icon }) => (
             <li key={slug}>
               <article className={styles.card}>

@@ -278,12 +278,6 @@ export function Footer() {
             <Link href="/privacy" className="transition-colors hover:text-[#25d3ff]">
               Privacy Policy
             </Link>
-            <span className="mx-3 text-white/30" aria-hidden="true">
-              |
-            </span>
-            <Link href="/privacy#terms" className="transition-colors hover:text-[#25d3ff]">
-              Terms &amp; Conditions
-            </Link>
           </div>
           <p className="md:text-right">
             Designed and Developed by{" "}

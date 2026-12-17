@@ -8,8 +8,8 @@ import { FooterCallToAction } from "@/components/ui/FooterCallToAction";
 import { PageBanner } from "@/components/ui/PageBanner";
 
 export const metadata: Metadata = {
-  title: "Knowledge & Insights",
-  description: "Explore DSS insights on LED fixture manufacturing, enclosure design and solar street lighting.",
+  title: "Blogs",
+  description: "Explore DSS blogs on LED fixture manufacturing, enclosure design and solar street lighting.",
   alternates: { canonical: "/insights" },
 };
 
@@ -27,13 +27,13 @@ export default function InsightsPage() {
     <>
       <PageBanner
         src="/banners/insights.webp"
-        leading="Insights"
+        leading="Blogs"
         description="Manufacturing, fixture design and LED lighting applications"
       />
 
       <section id="blogs" aria-labelledby="blogs-title" className="bg-[radial-gradient(ellipse_at_86%_12%,#deefff,transparent_58%),linear-gradient(180deg,#f8fbff,#fff_84%)]">
         <div className="container-dss pb-11 pt-6 lg:pb-16 lg:pt-8">
-          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Insights" }]} />
+          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Blogs" }]} />
           <div className="mt-7 max-w-3xl lg:mt-9">
             <p className="eyebrow">Technical topics</p>
             <h2 id="blogs-title" className="mt-3 text-h2 text-navy">
@@ -44,7 +44,7 @@ export default function InsightsPage() {
               consider for off-grid solar lighting.
             </p>
           </div>
-          <ul aria-label="Insights" className="section-content grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          <ul aria-label="Blogs" className="section-content grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             {insightTopics.map(({ slug, category, Icon, title, excerpt, image, imageAlt, href, linkLabel }) => (
               <li key={slug} className="min-w-0">
                 <article className="flex h-full flex-col overflow-hidden rounded-[26px] border border-line bg-white shadow-[0_20px_42px_-34px_rgba(3,69,184,0.45)] sm:rounded-[34px]">

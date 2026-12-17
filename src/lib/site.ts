@@ -36,6 +36,6 @@ export const mainNav = [
   { label: "Products", href: "/products", mega: true },
   { label: "Manufacturing", href: "/manufacturing" },
   { label: "Certifications", href: "/quality" },
-  { label: "Insights", href: "/insights" },
+  { label: "Blogs", href: "/insights" },
   { label: "Contact Us", href: "/contact" },
 ] as const;
