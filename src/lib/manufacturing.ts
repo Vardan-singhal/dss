@@ -12,8 +12,8 @@ type ManufacturingProcess = {
   caption?: string;
 };
 
-export const manufacturingShowcase: ManufacturingProcess[] = [
-  {
+const processes = {
+  dieCasting: {
     id: "die-casting",
     name: "Pressure Die Casting",
     Icon: Factory,
@@ -23,7 +23,7 @@ export const manufacturingShowcase: ManufacturingProcess[] = [
     image: "/images/diecast.jpg",
     imageAlt: "Pressure die-casting machines at the DSS facility",
   },
-  {
+  machining: {
     id: "machining",
     name: "VMC & CNC Machining",
     Icon: Cpu,
@@ -33,7 +33,7 @@ export const manufacturingShowcase: ManufacturingProcess[] = [
     image: "/images/cnc.jpg",
     imageAlt: "Operator working with VMC equipment",
   },
-  {
+  toolRoom: {
     id: "tool-room",
     name: "Tool Room",
     Icon: Wrench,
@@ -44,17 +44,7 @@ export const manufacturingShowcase: ManufacturingProcess[] = [
     imageAlt: "Machinery in the DSS tool room",
     detailImage: "/images/inspection.jpg",
   },
-  {
-    id: "finishing",
-    name: "Powder Coating",
-    Icon: SprayCan,
-    tag: "Surface",
-    description:
-      "Controlled powder-coated surface finishing delivering consistent colour depth and protective coverage for outdoor luminaires.",
-    image: "/images/powder-coating.jpg",
-    imageAlt: "Components suspended from the powder-coating line",
-  },
-  {
+  powerPress: {
     id: "power-press",
     name: "Power Press",
     Icon: Layers,
@@ -65,7 +55,7 @@ export const manufacturingShowcase: ManufacturingProcess[] = [
     imageAlt: "Power presses in the DSS facility",
     detailImage: "/images/manufacturing/power-press.jpg",
   },
-  {
+  drillingAndTapping: {
     id: "drilling-and-tapping",
     name: "Drilling & Tapping",
     Icon: Drill,
@@ -76,7 +66,7 @@ export const manufacturingShowcase: ManufacturingProcess[] = [
     imageAlt: "Machinery and operators in the drilling section",
     detailImage: "/images/manufacturing/drilling.jpg",
   },
-  {
+  specialPurposeMachines: {
     id: "special-purpose-machines",
     name: "Special Purpose Machines",
     Icon: Settings,
@@ -87,18 +77,7 @@ export const manufacturingShowcase: ManufacturingProcess[] = [
     imageAlt: "Special-purpose machines in the DSS workshop",
     detailImage: "/images/manufacturing/special-purpose-machines.jpg",
   },
-  {
-    id: "pre-treatment",
-    name: "Pre-treatment",
-    Icon: Droplet,
-    tag: "Surface",
-    description:
-      "Multi-stage surface preparation processes conditioning die-cast aluminium parts prior to protective coating application.",
-    image: "/images/powder-coating.jpg",
-    imageAlt: "Components on the finishing line",
-    caption: "Finishing line",
-  },
-  {
+  researchAndDevelopment: {
     id: "research-and-development",
     name: "Research & Development",
     Icon: FlaskConical,
@@ -110,7 +89,28 @@ export const manufacturingShowcase: ManufacturingProcess[] = [
     detailImage: "/images/manufacturing/vmc-detail.jpg",
     caption: "VMC machining detail",
   },
-  {
+  preTreatment: {
+    id: "pre-treatment",
+    name: "Pre-treatment",
+    Icon: Droplet,
+    tag: "Surface",
+    description:
+      "Multi-stage surface preparation processes conditioning die-cast aluminium parts prior to protective coating application.",
+    image: "/images/powder-coating.jpg",
+    imageAlt: "Components on the finishing line",
+    caption: "Finishing line",
+  },
+  powderCoating: {
+    id: "finishing",
+    name: "Powder Coating",
+    Icon: SprayCan,
+    tag: "Surface",
+    description:
+      "Controlled powder-coated surface finishing delivering consistent colour depth and protective coverage for outdoor luminaires.",
+    image: "/images/powder-coating.jpg",
+    imageAlt: "Components suspended from the powder-coating line",
+  },
+  productInspection: {
     id: "engineering",
     name: "Product Inspection",
     Icon: ShieldCheck,
@@ -121,11 +121,7 @@ export const manufacturingShowcase: ManufacturingProcess[] = [
     imageAlt: "Workshop equipment in the DSS tool room",
     caption: "DSS tool room",
   },
-];
-
-export const manufacturingProcesses: ManufacturingProcess[] = [
-  ...manufacturingShowcase,
-  {
+  packaging: {
     id: "packaging",
     name: "Packaging",
     Icon: Package,
@@ -136,4 +132,19 @@ export const manufacturingProcesses: ManufacturingProcess[] = [
     imageAlt: "Cartons stored on warehouse racks",
     caption: "Representative storage and dispatch photo",
   },
+} satisfies Record<string, ManufacturingProcess>;
+
+export const manufacturingProcesses: ManufacturingProcess[] = Object.values(processes);
+
+export const manufacturingShowcase = [
+  processes.dieCasting,
+  processes.machining,
+  processes.toolRoom,
+  processes.powderCoating,
+  processes.powerPress,
+  processes.drillingAndTapping,
+  processes.specialPurposeMachines,
+  processes.preTreatment,
+  processes.researchAndDevelopment,
+  processes.productInspection,
 ];
