@@ -1,4 +1,4 @@
-import { Cpu, Drill, Droplet, Factory, FlaskConical, Layers, Package, Settings, ShieldCheck, SprayCan, Wrench, type LucideIcon } from "lucide-react";
+import { Cog, Cpu, Drill, Droplet, Factory, FlaskConical, Layers, Package, Settings, ShieldCheck, SprayCan, Wrench, type LucideIcon } from "lucide-react";
 
 type ManufacturingProcess = {
   id: string;
@@ -20,7 +20,7 @@ const processes = {
     tag: "Forming",
     description:
       "Pressure die casting of ADC-12 aluminium components, forming the structural housings and thermal fin geometry of DSS LED fixtures.",
-    image: "/images/diecast.jpg",
+    image: "/new%20images/pressure-die-casting-machine.webp",
     imageAlt: "Pressure die-casting machines at the DSS facility",
   },
   machining: {
@@ -30,7 +30,7 @@ const processes = {
     tag: "Precision",
     description:
       "Vertical machining centre and CNC operations engineered for accurate seating faces, tolerances and repeatable fixture interfaces.",
-    image: "/images/cnc.jpg",
+    image: "/new%20images/VMC.webp",
     imageAlt: "Operator working with VMC equipment",
   },
   toolRoom: {
@@ -40,9 +40,8 @@ const processes = {
     tag: "Tooling",
     description:
       "In-house tool room supporting die upkeep, holding fixtures and dedicated machining tooling across production runs.",
-    image: "/images/cnc.jpg",
+    image: "/new%20images/Tool-room.webp",
     imageAlt: "Machinery in the DSS tool room",
-    detailImage: "/images/inspection.jpg",
   },
   powerPress: {
     id: "power-press",
@@ -51,9 +50,8 @@ const processes = {
     tag: "Forming",
     description:
       "Dedicated power press infrastructure for pressed, blanked and formed brackets and ancillary sheet-metal parts.",
-    image: "/images/factory.jpg",
+    image: "/new%20images/Power-press.webp",
     imageAlt: "Power presses in the DSS facility",
-    detailImage: "/images/manufacturing/power-press.jpg",
   },
   drillingAndTapping: {
     id: "drilling-and-tapping",
@@ -62,9 +60,18 @@ const processes = {
     tag: "Machining",
     description:
       "Repeatable drilling and tapping operations preparing housings for stainless-steel fasteners, mounting clamps and cable glands.",
-    image: "/images/cnc.jpg",
+    image: "/new%20images/Drilling-tapping.webp",
     imageAlt: "Machinery and operators in the drilling section",
-    detailImage: "/images/manufacturing/drilling.jpg",
+  },
+  lancer: {
+    id: "lancer",
+    name: "Lancer",
+    Icon: Cog,
+    tag: "Machining",
+    description:
+      "Dedicated Lancer drilling and tapping setup engineered for high-repeatability multi-hole operations on die-cast fixture housings.",
+    image: "/new%20images/lancer.webp",
+    imageAlt: "Lancer drilling and tapping setup at the DSS facility",
   },
   specialPurposeMachines: {
     id: "special-purpose-machines",
@@ -73,9 +80,8 @@ const processes = {
     tag: "Automation",
     description:
       "Special purpose machines (SPM) tailored around dedicated repetitive operations for fixture-component consistency.",
-    image: "/images/diecast.jpg",
+    image: "/new%20images/special-purpose-machine.webp",
     imageAlt: "Special-purpose machines in the DSS workshop",
-    detailImage: "/images/manufacturing/special-purpose-machines.jpg",
   },
   researchAndDevelopment: {
     id: "research-and-development",
@@ -84,10 +90,8 @@ const processes = {
     tag: "Engineering",
     description:
       "In-house research and development focused on practical fixture architectures, die design and housing refinements.",
-    image: "/images/inspection.jpg",
-    imageAlt: "VMC tool machining a component",
-    detailImage: "/images/manufacturing/vmc-detail.jpg",
-    caption: "VMC machining detail",
+    image: "/new%20images/research-development.webp",
+    imageAlt: "Research and development in the DSS engineering facility",
   },
   preTreatment: {
     id: "pre-treatment",
@@ -96,7 +100,7 @@ const processes = {
     tag: "Surface",
     description:
       "Multi-stage surface preparation processes conditioning die-cast aluminium parts prior to protective coating application.",
-    image: "/images/powder-coating.jpg",
+    image: "/new%20images/pre-treatment.webp",
     imageAlt: "Components on the finishing line",
     caption: "Finishing line",
   },
@@ -107,7 +111,7 @@ const processes = {
     tag: "Surface",
     description:
       "Controlled powder-coated surface finishing delivering consistent colour depth and protective coverage for outdoor luminaires.",
-    image: "/images/powder-coating.jpg",
+    image: "/new%20images/powder-coating.webp",
     imageAlt: "Components suspended from the powder-coating line",
   },
   productInspection: {
@@ -117,9 +121,8 @@ const processes = {
     tag: "Verification",
     description:
       "Structured component and finished-fixture inspection checking dimensional accuracy, finish and build readiness.",
-    image: "/images/inspection.jpg",
-    imageAlt: "Workshop equipment in the DSS tool room",
-    caption: "DSS tool room",
+    image: "/new%20images/Product-inspection.webp",
+    imageAlt: "Product inspection at the DSS facility",
   },
   packaging: {
     id: "packaging",
@@ -128,9 +131,8 @@ const processes = {
     tag: "Dispatch",
     description:
       "After final inspection, fixtures and die-cast components are packed to protect their surfaces and assemblies during storage and transport.",
-    image: "/images/industries/warehouse-aisle.webp",
-    imageAlt: "Cartons stored on warehouse racks",
-    caption: "Representative storage and dispatch photo",
+    image: "/new%20images/Packaging.webp",
+    imageAlt: "Packaging of DSS LED fixtures and die-cast components",
   },
 } satisfies Record<string, ManufacturingProcess>;
 
@@ -143,6 +145,7 @@ export const manufacturingShowcase = [
   processes.powderCoating,
   processes.powerPress,
   processes.drillingAndTapping,
+  processes.lancer,
   processes.specialPurposeMachines,
   processes.preTreatment,
   processes.researchAndDevelopment,

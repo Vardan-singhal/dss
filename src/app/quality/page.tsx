@@ -92,7 +92,7 @@ export default function QualityPage() {
           </div>
           <div className="relative aspect-[16/10] overflow-hidden rounded-[26px] border border-white/20 bg-navy sm:rounded-[34px]">
             <Image
-              src="/images/inspection.jpg"
+              src="/new%20images/Product-inspection.webp"
               alt="Equipment in the DSS inspection workshop"
               fill
               sizes="(min-width: 1024px) 46vw, 94vw"

@@ -23,10 +23,10 @@ export const metadata: Metadata = {
 };
 
 const processPhotos = [
-  { src: "/images/diecast.jpg", label: "Pressure die casting" },
-  { src: "/images/cnc.jpg", label: "CNC machining" },
-  { src: "/images/powder-coating.jpg", label: "Powder coating" },
-  { src: "/images/inspection.jpg", label: "Product inspection" },
+  { src: "/new%20images/pressure-die-casting-machine.webp", label: "Pressure die casting" },
+  { src: "/new%20images/VMC.webp", label: "CNC machining" },
+  { src: "/new%20images/powder-coating.webp", label: "Powder coating" },
+  { src: "/new%20images/Product-inspection.webp", label: "Product inspection" },
 ];
 
 const values = [

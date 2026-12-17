@@ -35,7 +35,7 @@ export default function ManufacturingPage() {
               From die casting <span className="text-brand">to dispatch</span>
             </h2>
             <p className="mt-4 max-w-[66ch] text-lead text-body">
-              Explore the eleven manufacturing processes that support LED fixtures and pressure die-cast components at
+              Explore the twelve manufacturing processes that support LED fixtures and pressure die-cast components at
               our Rai, Sonipat facility.
             </p>
           </div>

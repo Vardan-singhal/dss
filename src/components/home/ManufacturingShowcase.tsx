@@ -100,7 +100,7 @@ export function ManufacturingShowcase() {
               <div className={styles.frame}>
                 <AnimatePresence initial={false}>
                   <motion.div
-                    key={capability.image}
+                    key={capability.id}
                     className={styles.photo}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}

@@ -9,7 +9,7 @@ export const insightTopics = [
     title: "Why ADC-12 Pressure Die Casting Matters for LED Thermal Life",
     excerpt:
       "How finned aluminium housing geometry and controlled die-casting tolerances support heat dissipation in outdoor luminaires.",
-    image: "/images/diecast.jpg",
+    image: "/new%20images/pressure-die-casting-machine.webp",
     imageAlt: "Pressure die-casting machinery for LED housings",
     href: "/manufacturing#die-casting",
     linkLabel: "Explore die casting",
