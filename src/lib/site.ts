@@ -37,18 +37,3 @@ export const mainNav = [
   { label: "Insights", href: "/insights" },
   { label: "Contact Us", href: "/contact" },
 ] as const;
-
-export const footerNav = {
-  company: [
-    { label: "About Us", href: "/about" },
-    { label: "Manufacturing", href: "/manufacturing" },
-    { label: "Quality & Certifications", href: "/quality" },
-    { label: "Contact Us", href: "/contact" },
-  ],
-  manufacturing: [
-    { label: "Pressure Die Casting", href: "/manufacturing#die-casting" },
-    { label: "VMC & CNC Machining", href: "/manufacturing#machining" },
-    { label: "Powder Coating", href: "/manufacturing#finishing" },
-    { label: "Product Inspection", href: "/manufacturing#engineering" },
-  ],
-};

@@ -4,7 +4,7 @@ import { Logo } from "./Logo";
 import { FooterNewsletter } from "./FooterNewsletter";
 import { StaggerArc, StaggerArcItem } from "../ui/MotionPrimitives";
 import { categories, categoryHref } from "@/lib/products";
-import { company, footerNav } from "@/lib/site";
+import { company, mainNav } from "@/lib/site";
 import styles from "./Footer.module.css";
 
 export function Footer() {
@@ -129,17 +129,12 @@ export function Footer() {
           </StaggerArcItem>
 
           {/* Navigation Columns */}
-          <StaggerArcItem y={24} className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-5 lg:border-l lg:border-white/10 lg:pl-7">
+          <StaggerArcItem y={24} className="grid grid-cols-2 gap-x-9 sm:gap-x-12 lg:col-span-5 lg:border-l lg:border-white/10 lg:pl-7 xl:gap-x-16 2xl:gap-x-20">
             <nav aria-label="Footer quick links">
               <p className="font-display text-[13px] font-bold uppercase tracking-[0.16em] text-white">Company</p>
               <span aria-hidden="true" className="mt-2 block h-[2px] w-7 rounded-full bg-[#00c4ff]" />
               <ul className="mt-4.5 flex flex-col gap-2.5">
-                <li>
-                  <Link href="/" className={linkClass}>
-                    Home
-                  </Link>
-                </li>
-                {footerNav.company.map((item) => (
+                {mainNav.map((item) => (
                   <li key={item.href}>
                     <Link href={item.href} className={linkClass}>
                       {item.label}
@@ -157,20 +152,6 @@ export function Footer() {
                   <li key={c.slug}>
                     <Link href={categoryHref(c.slug)} className={linkClass}>
                       {c.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            <nav aria-label="Footer manufacturing links" className="col-span-2 sm:col-span-1">
-              <p className="font-display text-[13px] font-bold uppercase tracking-[0.16em] text-white">Capabilities</p>
-              <span aria-hidden="true" className="mt-2 block h-[2px] w-7 rounded-full bg-[#00c4ff]" />
-              <ul className="mt-4.5 flex flex-col gap-2.5">
-                {footerNav.manufacturing.map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href} className={linkClass}>
-                      {item.label}
                     </Link>
                   </li>
                 ))}
