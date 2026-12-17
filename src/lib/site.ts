@@ -17,7 +17,13 @@ export const company = {
   },
   // Phone number taken from the company's public directory listing; confirm against the catalogue.
   phone: { display: "+91-7011019150", href: "tel:+917011019150" },
-  mapQuery: "HSIIDC Industrial Estate Sector-38 Rai Sonipat Haryana 131029",
+  officePhones: [
+    { display: "0130-4012964", href: "tel:+911304012964" },
+    { display: "9810523229", href: "tel:+919810523229" },
+    { display: "8168031474", href: "tel:+918168031474" },
+  ],
+  email: "dsapl1797@gmail.com",
+  mapQuery: "DARSHAN SINGH AUTO PVT LTD, HSIIDC, I.E, RAI, 1797, 1797, Sector 38, Sonipat, Haryana 131029",
   catalogueHref: "/downloads/DSS-Product-Catalogue.pdf",
   certifications: ["ISO 9001:2015", "IP66", "CE"],
 };

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import type { ReactNode } from "react";
 import { enquiryHref, productHref, type Product } from "@/lib/products";
 import { ButtonLink } from "../ui/ButtonLink";
 import { NotchCorner } from "../ui/NotchCorner";
@@ -14,10 +15,12 @@ export function ProductCard({
   product,
   index = 0,
   notchFill = "#ffffff",
+  enquiryAction,
 }: {
   product: Product;
   index?: number;
   notchFill?: string;
+  enquiryAction?: ReactNode;
 }) {
   const href = productHref(product);
   const shape = podShapes[index % podShapes.length];
@@ -89,9 +92,11 @@ export function ProductCard({
           <ButtonLink href={href} variant="secondary" size="sm">
             View Details
           </ButtonLink>
-          <ButtonLink href={enquiryHref(product.category, product.model)} variant="ghost" size="sm" arrow>
-            Enquire Now
-          </ButtonLink>
+          {enquiryAction ?? (
+            <ButtonLink href={enquiryHref(product.category, product.model)} variant="ghost" size="sm" arrow>
+              Enquire Now
+            </ButtonLink>
+          )}
         </div>
       </div>
     </article>

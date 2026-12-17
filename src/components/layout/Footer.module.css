@@ -2,13 +2,17 @@
   margin-top: clamp(2.5rem, 4vw, 4rem);
 }
 
-/* Shared homepage CTA + Footer container eliminates any gap and extends ice-blue continuously behind the wave. */
+:global(.site-flow-shell) {
+  --footer-wave-height: clamp(64px, 7.2vw, 118px);
+}
+
 :global(.site-flow-shell:has(#start-a-conversation)) {
   background: linear-gradient(180deg, #ffffff 0%, #f0f7ff 70%, #e4f1ff 100%);
 }
 
-:global(.site-flow-shell:has(#start-a-conversation)) > .footer {
-  margin-top: calc(-1 * clamp(64px, 7.2vw, 118px));
+/* Draw the footer wave over the bottom of the call to action. */
+:global(.site-flow-shell:has(:is(#start-a-conversation, [data-footer-enquiry]))) > .footer {
+  margin-top: calc(-1 * var(--footer-wave-height));
 }
 
 .waveGlowPath {

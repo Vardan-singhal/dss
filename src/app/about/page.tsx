@@ -1,219 +1,232 @@
 import type { Metadata } from "next";
-import { Compass, Layers, Shield } from "lucide-react";
+import Image from "next/image";
+import {
+  Check,
+  ClipboardCheck,
+  Cog,
+  Factory,
+  MapPin,
+  ScanEye,
+  Target,
+} from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import {
-  ScrollExpandShell,
-  SculptedAperture,
-  SplitLinesReveal,
-  StaggerArc,
-  StaggerArcItem,
-} from "@/components/ui/MotionPrimitives";
-import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeader } from "@/components/ui/SectionHeader";
+import { FooterCallToAction } from "@/components/ui/FooterCallToAction";
+import { PageBanner } from "@/components/ui/PageBanner";
 import { company } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About Us | Darshan Singh Auto Pvt. Ltd.",
   description:
-    "About Darshan Singh Auto Pvt. Ltd. (DSS), an LED lighting fixture and pressure die-casting manufacturer based in Rai, Sonipat, Haryana.",
+    "Get to know Darshan Singh Auto Pvt. Ltd. (DSS), its values and its in-house LED fixture and pressure die-casting capabilities in Rai, Sonipat.",
   alternates: { canonical: "/about" },
 };
 
-const capabilities = [
-  "Pressure Die Casting",
-  "VMC & CNC Machining",
-  "Tool Room",
-  "Powder Coating",
-  "Power Press",
-  "Drilling & Tapping",
-  "Special Purpose Machines",
-  "Pre-treatment",
-  "Research & Development",
-  "Product Inspection",
-  "Packaging",
+const processPhotos = [
+  { src: "/images/diecast.jpg", label: "Pressure die casting" },
+  { src: "/images/cnc.jpg", label: "CNC machining" },
+  { src: "/images/powder-coating.jpg", label: "Powder coating" },
+  { src: "/images/inspection.jpg", label: "Product inspection" },
 ];
 
 const values = [
-  { title: "Precision", text: "Disciplined attention to dimensions, fit and surface finish in every component." },
-  { title: "Reliability", text: "Fixtures built for consistent operation in demanding industrial environments." },
-  { title: "Integrity", text: "Transparent specifications presented solely as supported by official documentation." },
+  {
+    title: "Respect and fairness",
+    text: "We treat every employee with respect and fairness and value honesty in our daily work.",
+  },
+  {
+    title: "Learning and growth",
+    text: "We support employee well-being and build a workplace where people learn from and understand one another.",
+  },
+  {
+    title: "Ethics and reliability",
+    text: "We act honestly and reliably, in accordance with the law and our social responsibilities.",
+  },
+  {
+    title: "Practical problem-solving",
+    text: "We work with employees and managers to find root causes, agree on corrective measures and put the necessary support in place.",
+  },
+  {
+    title: "Employee-led innovation",
+    text: "We invite suggestions from every employee and put promising ideas into practice to improve how we work.",
+  },
+];
+
+const capabilities = [
+  {
+    title: "Casting & tooling",
+    icon: Factory,
+    items: ["Pressure die casting", "Tool room", "Power press"],
+  },
+  {
+    title: "Machining & development",
+    icon: Cog,
+    items: [
+      "VMC & CNC machines",
+      "Lancer drilling & tapping setup",
+      "Drilling & tapping special-purpose machines (SPM)",
+      "Research & development",
+    ],
+  },
+  {
+    title: "Finishing & dispatch",
+    icon: ClipboardCheck,
+    items: ["Pre-treatment", "Powder coating", "Pre-dispatch inspection (PDI)", "Packaging"],
+  },
 ];
 
 export default function AboutPage() {
   return (
     <>
-      <section className="relative overflow-hidden pb-8 pt-8 lg:pb-12 lg:pt-12">
+      <PageBanner
+        src="/banners/about-us.webp"
+        leading="About"
+        accent="Us"
+        description="A leading manufacturer of LED fixtures & die-casting components"
+      />
+
+      <section aria-labelledby="profile-title" className="relative isolate">
         <div
           aria-hidden="true"
-          className="bg-technical-light absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_75%_70%_at_55%_30%,black_20%,transparent_88%)]"
+          className="bg-technical-light pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(110deg,black,transparent_72%)]"
         />
-        <div className="container-dss">
+        <div className="container-dss pb-12 pt-6 lg:pb-16 lg:pt-8">
           <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About Us" }]} />
-          <div className="mt-6 grid gap-6 lg:mt-8 lg:grid-cols-12 lg:items-end lg:gap-10">
-            <div className="lg:col-span-8">
-              <SectionHeader
-                as="h1"
-                eyebrow="About DSS"
-                title={
-                  <SplitLinesReveal
-                    immediate
-                    lines={[
-                      "Precision at Every Stage.",
-                      <span key="q" className="text-brand">
-                        Quality in Every Detail.
-                      </span>,
-                    ]}
-                  />
-                }
-              />
-            </div>
-            <Reveal delay={0.2} className="lg:col-span-4 lg:pb-2">
-              <p className="text-lead">
-                Darshan Singh Auto Pvt. Ltd., based in Rai, Sonipat, specialises in LED lighting fixtures and pressure
-                die-casting components.
+          <div className="mt-7 grid items-center gap-7 lg:mt-9 lg:grid-cols-2 lg:gap-12 xl:gap-16">
+            <div>
+              <p className="eyebrow">Company profile</p>
+              <h2 id="profile-title" className="mt-3 text-h2 text-navy">
+                Precision from <span className="text-brand">die to finish</span>
+              </h2>
+              <div className="mt-5 max-w-[62ch] space-y-4 text-lead leading-relaxed text-body">
+                <p>
+                  Established in Rai, Sonipat, {company.legalName} (DSS) manufactures LED fixtures and high-pressure die-cast
+                  components. We use our technical expertise to develop casting solutions that meet each customer’s requirements.
+                </p>
+                <p>
+                  Our in-house tool room builds and maintains dies. CNC, VMC and other machining operations work alongside surface
+                  treatment and powder coating to help us maintain quality while controlling lead times and costs.
+                </p>
+              </div>
+              <p className="mt-6 flex items-center gap-2.5 font-medium text-navy">
+                <MapPin className="size-5 shrink-0 text-royal" aria-hidden="true" />
+                {company.address.lines[0]}, {company.address.lines[1]}
               </p>
-            </Reveal>
+            </div>
+
+            <ul className="grid grid-cols-2 gap-2.5 rounded-[28px] border border-line bg-mist p-2.5 shadow-[0_22px_46px_-32px_rgba(3,69,184,0.5)] sm:gap-3 sm:rounded-[36px] sm:p-3">
+              {processPhotos.map(({ src, label }) => (
+                <li key={src} className="relative isolate aspect-[1.55] overflow-hidden rounded-[17px] bg-navy sm:rounded-3xl">
+                  <Image src={src} alt="" fill sizes="(min-width: 1024px) 24vw, 46vw" className="object-cover" />
+                  <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-deep/95 via-deep/25 to-transparent" />
+                  <p className="absolute inset-x-0 bottom-0 px-2.5 pb-2.5 font-display text-xs font-bold leading-tight text-white sm:px-4 sm:pb-4 sm:text-base">
+                    {label}
+                  </p>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      <section aria-label="Manufacturing facility" className="container-dss">
-        <SculptedAperture className="shape-hero-vault h-[46vh] min-h-[300px] shadow-[0_48px_96px_-48px_rgba(16,8,120,0.44)] lg:h-[68vh]">
-          <img
-            src="/images/factory.jpg"
-            alt="Exterior of the Darshan Singh Auto manufacturing facility in Rai, Sonipat"
-            className="h-full w-full object-cover"
-          />
-        </SculptedAperture>
-      </section>
+      <section aria-labelledby="purpose-title" className="relative isolate overflow-hidden bg-[#03264c] text-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_85%_34%,#075b96_0%,transparent_68%),linear-gradient(120deg,#03264c,#064778)]"
+        />
+        <div className="container-dss section-space">
+          <h2 id="purpose-title" className="text-h2 text-white">
+            Vision, mission <span className="text-[#6de8ff]">and values</span>
+          </h2>
+          <div className="section-content grid gap-4 lg:grid-cols-[2fr_3fr] lg:gap-6">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 lg:gap-5">
+              <article className="rounded-[26px] border border-white/20 bg-white/8 p-5 sm:p-7">
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#6de8ff]">
+                    <ScanEye className="size-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="text-h3 text-white">Our vision</h3>
+                </div>
+                <p className="mt-4 text-[#e4f3ff]">
+                  To grow into a complete solution provider for LED fixtures and high-pressure die-cast components.
+                </p>
+              </article>
+              <article className="rounded-[26px] border border-white/20 bg-white/8 p-5 sm:p-7">
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#6de8ff]">
+                    <Target className="size-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="text-h3 text-white">Our mission</h3>
+                </div>
+                <p className="mt-4 text-[#e4f3ff]">
+                  To achieve industrial excellence by adopting advanced technologies, strengthening quality standards,
+                  developing leadership and encouraging innovation and best practices that serve customers and employees.
+                </p>
+              </article>
+            </div>
 
-      <section className="container-dss grid gap-8 section-space lg:grid-cols-12 lg:gap-12">
-        <Reveal className="lg:col-span-5">
-          <SectionHeader eyebrow="Corporate profile" title="Company introduction" />
-        </Reveal>
-        <Reveal delay={0.14} className="shape-leaf-md bg-mist/75 p-8 text-lead sm:p-11 lg:col-span-7 space-y-5">
-          <p>
-            {company.legalName} (DSS) operates from {company.address.streetAddress}, Sonipat, Haryana 131029, India.
-          </p>
-          <p>
-            The company manufactures LED street light fixtures, solar street light fixtures, LED flood light fixtures,
-            highbay light fixtures and COB/track light fixtures, alongside pressure die-casting components.
-          </p>
-          <p>
-            With integrated manufacturing capabilities and a disciplined focus on quality, DSS delivers engineered
-            fixture solutions tailored to industrial, commercial and infrastructure needs.
-          </p>
-        </Reveal>
-      </section>
-
-      <section aria-labelledby="vmv-title" className="section-inset px-2 py-6 sm:px-4 lg:px-6">
-        <div className="rounded-[44px] bg-mist/90 section-space lg:rounded-[84px]">
-          <div className="container-dss">
-            <SectionHeader
-              eyebrow="Direction & principles"
-              title={<span id="vmv-title">Vision, mission and values</span>}
-            />
-            <StaggerArc className="section-content grid gap-7 lg:grid-cols-3" stagger={0.12}>
-              <StaggerArcItem>
-                <div className="shape-leaf-md h-full border border-white bg-white p-9 shadow-[0_28px_56px_-38px_rgba(16,8,120,0.3)]">
-                  <span className="inline-flex size-14 items-center justify-center rounded-full bg-navy text-cyan">
-                    <Compass className="size-6" aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-6 text-h3">Vision</h3>
-                  <p className="mt-4 text-lead">
-                    To be a trusted manufacturer of engineered LED lighting and die-cast solutions, recognised for
-                    precision and reliability.
-                  </p>
-                </div>
-              </StaggerArcItem>
-              <StaggerArcItem>
-                <div className="shape-arch-soft h-full border border-ocean/20 bg-white p-9 pt-12 shadow-[0_32px_64px_-36px_rgba(3,69,184,0.34)]">
-                  <span className="inline-flex size-14 items-center justify-center rounded-full bg-brand text-white">
-                    <Layers className="size-6" aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-6 text-h3">Mission</h3>
-                  <p className="mt-4 text-lead">
-                    To design and manufacture dependable fixtures and components through integrated in-house
-                    capabilities and disciplined quality control.
-                  </p>
-                </div>
-              </StaggerArcItem>
-              <StaggerArcItem>
-                <div className="shape-leaf-md-flip h-full border border-white bg-white p-9 shadow-[0_28px_56px_-38px_rgba(16,8,120,0.3)]">
-                  <span className="inline-flex size-14 items-center justify-center rounded-full bg-mist text-royal">
-                    <Shield className="size-6" aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-6 text-h3">Values</h3>
-                  <ul className="mt-5 space-y-4">
-                    {values.map((v) => (
-                      <li key={v.title} className="rounded-[22px] bg-mist/70 px-4 py-3">
-                        <p className="font-display text-[clamp(15px,1.13vw,18px)] font-bold text-navy">{v.title}</p>
-                        <p className="mt-0.5 text-[clamp(13px,0.95vw,15px)] leading-snug text-body">{v.text}</p>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </StaggerArcItem>
-            </StaggerArc>
-            <p className="mt-8 text-[12.5px] text-mute">
-              Vision, mission and values are draft profile statements subject to confirmation by DSS management.
-            </p>
+            <article className="rounded-[26px] border border-white/30 bg-[#edf7ff] p-5 text-body sm:p-7 lg:p-8">
+              <h3 className="text-h3 text-navy">Our values</h3>
+              <ul className="mt-4 grid gap-3.5">
+                {values.map(({ title, text }) => (
+                  <li key={title} className="flex items-start gap-3">
+                    <Check className="mt-0.5 size-5 shrink-0 text-royal" aria-hidden="true" />
+                    <div>
+                      <p className="font-display font-extrabold text-navy">{title}</p>
+                      <p className="mt-0.5 leading-snug">{text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </article>
           </div>
         </div>
       </section>
 
       <section aria-labelledby="capabilities-title" className="container-dss section-space">
-        <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
-          <Reveal className="lg:col-span-5">
-            <SectionHeader
-              eyebrow="Engineering capabilities"
-              title={<span id="capabilities-title">In-house capabilities</span>}
-              description="An integrated set of manufacturing and inspection processes operating within our Rai facility."
-            />
-            <ButtonLink href="/manufacturing" variant="secondary" arrow className="mt-9">
-              Explore manufacturing
-            </ButtonLink>
-          </Reveal>
-          <StaggerArc className="flex flex-wrap content-start gap-3 lg:col-span-7" stagger={0.05}>
-            {capabilities.map((c, i) => (
-              <StaggerArcItem key={c} y={20}>
-                <span className="inline-flex items-center gap-3 rounded-full border border-line bg-mist/80 py-3 pl-3 pr-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan hover:bg-white hover:shadow-[0_14px_28px_-18px_rgba(3,69,184,0.45)]">
-                  <span className="inline-flex size-8 items-center justify-center rounded-full bg-white font-sans text-[11px] font-bold tabular-nums text-royal">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="font-display text-[clamp(14.5px,1.05vw,17px)] font-bold text-navy">{c}</span>
-                </span>
-              </StaggerArcItem>
-            ))}
-          </StaggerArc>
+        <div className="flex flex-wrap items-end justify-between gap-5">
+          <div>
+            <p className="eyebrow">Manufacturing setup</p>
+            <h2 id="capabilities-title" className="mt-3 text-h2 text-navy">
+              Our in-house <span className="text-brand">capabilities</span>
+            </h2>
+          </div>
+          <ButtonLink href="/manufacturing" variant="secondary" arrow>
+            Explore Manufacturing
+          </ButtonLink>
+        </div>
+        <div className="section-content grid gap-4 md:grid-cols-3 lg:gap-5">
+          {capabilities.map(({ title, icon: Icon, items }) => (
+            <article key={title} className="rounded-[26px] border border-line bg-mist/75 p-5 sm:p-6 lg:p-7">
+              <span className="bg-brand inline-flex size-11 items-center justify-center rounded-xl text-white">
+                <Icon className="size-5" aria-hidden="true" />
+              </span>
+              <h3 className="mt-4 text-h3 text-navy">{title}</h3>
+              <ul className="mt-4 grid gap-2.5">
+                {items.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <Check className="mt-0.5 size-4 shrink-0 text-royal" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
         </div>
       </section>
 
-      <section className="pb-6">
-        <ScrollExpandShell className="container-dss !px-0">
-          <div className="bg-brand relative overflow-hidden rounded-[44px] px-8 section-space text-white lg:rounded-[84px] lg:px-16">
-            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-7">
-                <span className="inline-flex rounded-full border border-white/30 bg-white/10 px-4 py-1.5 eyebrow !text-white">
-                  Quality & enquiry
-                </span>
-                <p className="mt-5 font-display text-[clamp(24px,2.2vw,38px)] font-extrabold leading-[1.12] tracking-[-0.03em] !text-white">
-                  Discuss your LED fixture or pressure die-casting requirement with our team.
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-3.5 lg:col-span-5 lg:justify-end">
-                <ButtonLink href="/contact#business-enquiry" variant="light" arrow>
-                  Request a Quote
-                </ButtonLink>
-                <ButtonLink href="/quality" variant="outline-light">
-                  Quality Standards
-                </ButtonLink>
-              </div>
-            </div>
-          </div>
-        </ScrollExpandShell>
-      </section>
+      <FooterCallToAction
+        id="about-enquiry"
+        title={<>Discuss your requirements <span className="text-brand">with DSS</span></>}
+        description="Talk to our team about LED fixtures, die-cast components or your production requirements."
+      >
+        <ButtonLink href="/contact#business-enquiry" arrow>
+          Request a Quote
+        </ButtonLink>
+        <ButtonLink href="/quality" variant="secondary">
+          Certifications
+        </ButtonLink>
+      </FooterCallToAction>
     </>
   );
 }

@@ -238,5 +238,37 @@
     "imageReference": 151,
     "width": 466,
     "height": 311
+  },
+  {
+    "file": "/images/manufacturing/power-press.jpg",
+    "source": "DSS CATALOGUE 2025.pdf",
+    "pdfPage": 2,
+    "imageReference": 13,
+    "width": 238,
+    "height": 128
+  },
+  {
+    "file": "/images/manufacturing/drilling.jpg",
+    "source": "DSS CATALOGUE 2025.pdf",
+    "pdfPage": 2,
+    "imageReference": 8,
+    "width": 176,
+    "height": 154
+  },
+  {
+    "file": "/images/manufacturing/special-purpose-machines.jpg",
+    "source": "DSS CATALOGUE 2025.pdf",
+    "pdfPage": 2,
+    "imageReference": 31,
+    "width": 238,
+    "height": 128
+  },
+  {
+    "file": "/images/manufacturing/vmc-detail.jpg",
+    "source": "DSS CATALOGUE 2025.pdf",
+    "pdfPage": 2,
+    "imageReference": 14,
+    "width": 238,
+    "height": 128
   }
 ]

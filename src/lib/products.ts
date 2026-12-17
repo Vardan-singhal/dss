@@ -18,6 +18,7 @@ export type Category = {
   intro: string;
   image: string;
   imageAlt: string;
+  cutout: string;
   series: SeriesGroup[];
 };
 
@@ -49,6 +50,7 @@ export const categories: Category[] = [
       "DSS LED street light fixtures cover standard, ECO and DOB configurations, together with the SL-511 to SL-514 series. Each family is built on precision die-cast aluminium housings for outdoor road and public lighting.",
     image: "/images/hero-street-light.jpg",
     imageAlt: "DSS LED street light fixture with die-cast aluminium housing and heat-dissipation fins",
+    cutout: "/images/portfolio/hero-street-light.webp",
     series: [
       { id: "standard-street", label: "Standard Street Light Fixtures" },
       { id: "eco-street", label: "ECO Street Light Fixtures" },
@@ -64,6 +66,7 @@ export const categories: Category[] = [
       "DSS solar street light fixtures combine LED lamp heads with solar panel and battery configurations for road and public-area lighting. Battery size and mounting details are provided per model.",
     image: "/images/solar-street-light.jpg",
     imageAlt: "DSS solar LED street light fixture with integrated panel and battery housing",
+    cutout: "/images/portfolio/solar-street-light.webp",
     series: [{ id: "ssl-series", label: "SSL Series" }],
   },
   {
@@ -74,6 +77,7 @@ export const categories: Category[] = [
       "DSS LED flood light fixtures span the GM, Locking, Diamond, Miami, Star, DOB Linear and DOB Hybrid series. Each series offers a different housing and mounting approach for area and façade illumination.",
     image: "/images/flood-light.jpg",
     imageAlt: "DSS LED flood light fixture with die-cast housing, heat-dissipation fins and toughened lens",
+    cutout: "/images/portfolio/flood-light.webp",
     series: [
       { id: "gm-series", label: "GM Series" },
       { id: "locking-series", label: "Locking Series" },
@@ -92,6 +96,7 @@ export const categories: Category[] = [
       "DSS highbay light fixtures are designed for warehouses, production halls and large indoor industrial spaces. The catalogue lists several highbay variants, each with its own configuration.",
     image: "/images/highbay.jpg",
     imageAlt: "DSS LED highbay light fixture with die-cast aluminium body and cooling fins",
+    cutout: "/images/portfolio/highbay.webp",
     series: [{ id: "highbay-fixtures", label: "Highbay Light Fixtures" }],
   },
   {
@@ -102,6 +107,7 @@ export const categories: Category[] = [
       "DSS COB and track light fixtures provide slim, directional LED illumination for commercial interiors and architectural accent lighting. Catalogue variants are listed by configuration.",
     image: "/images/cob-track.jpg",
     imageAlt: "DSS LED COB track light fixture with fine heat-dissipation fins",
+    cutout: "/images/portfolio/cob-track.webp",
     series: [{ id: "cob-track-fixtures", label: "COB / Track Light Fixtures" }],
   },
 ];

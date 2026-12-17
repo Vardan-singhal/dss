@@ -1,135 +1,149 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { ChevronRight, Search } from "lucide-react";
+import { useState } from "react";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { NotchCorner } from "@/components/ui/NotchCorner";
-import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeader } from "@/components/ui/SectionHeader";
-import { SplitLinesReveal } from "@/components/ui/MotionPrimitives";
-import { categories, categoryHref, getProductsByCategory, searchProducts } from "@/lib/products";
-import { ProductCard } from "@/components/products/ProductCard";
-
-
-const shapes = [
-  "rounded-tl-[88px] rounded-tr-[28px] rounded-bl-[56px] rounded-br-none",
-  "rounded-tl-[28px] rounded-tr-[96px] rounded-bl-[88px] rounded-br-none",
-  "rounded-tl-[108px] rounded-tr-[28px] rounded-bl-[32px] rounded-br-none",
-  "rounded-tl-[120px] rounded-tr-[120px] rounded-bl-[36px] rounded-br-none",
-  "rounded-tl-[36px] rounded-tr-[88px] rounded-bl-[72px] rounded-br-none",
-];
+import { ButtonLink, buttonClass } from "@/components/ui/ButtonLink";
+import { categories, getCategory, getProductsByCategory, searchProducts, type Product } from "@/lib/products";
+import { ProductCard } from "./ProductCard";
+import { ProductEnquiryDialog } from "./ProductEnquiryDialog";
+import styles from "./ProductPortfolio.module.css";
 
 export function ProductPortfolio() {
   const searchParams = useSearchParams();
+  const [enquiryProduct, setEnquiryProduct] = useState<Product | null>(null);
   const query = (searchParams.get("q") ?? "").trim().slice(0, 120);
-  if (query) {
-    const results = searchProducts(query);
-    return (
-      <section className="container-dss section-space">
-        <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Products", href: "/products" }, { label: "Search" }]} />
-        <h1 className="mt-6 text-h2 lg:mt-8">Search results for &ldquo;{query}&rdquo;</h1>
-        <p className="mt-4 text-body">{results.length} {results.length === 1 ? "product found" : "products found"}.</p>
-        {results.length > 0 ? (
-          <div className="section-content grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {results.map((product, index) => <ProductCard key={product.slug} product={product} index={index} />)}
-          </div>
-        ) : (
-          <p className="mt-8 rounded-2xl bg-mist p-6 text-body">Try a category such as street, solar or flood, or a model number such as SL-511.</p>
-        )}
-        <Link href="/products" className="mt-10 inline-flex rounded-full bg-brand px-6 py-3 font-semibold text-white">Browse all products</Link>
-      </section>
-    );
-  }
+  const category = getCategory(searchParams.get("category") ?? "") ?? categories[0];
+  const listings = query ? searchProducts(query) : getProductsByCategory(category.slug);
+  const breadcrumbs = query
+    ? [{ label: "Home", href: "/" }, { label: "Products", href: "/products" }, { label: "Search" }]
+    : [{ label: "Home", href: "/" }, { label: "Products" }];
+
   return (
-    <>
-      <section className="relative overflow-hidden pb-8 pt-8 lg:pb-12 lg:pt-12">
-        <div
-          aria-hidden="true"
-          className="bg-technical-light absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_75%_70%_at_50%_30%,black_20%,transparent_88%)]"
-        />
-        <div className="container-dss">
-          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Products" }]} />
-          <div className="mt-6 max-w-4xl lg:mt-8">
-            <SectionHeader
-              as="h1"
-              eyebrow="Our product portfolio"
-              title={
-                <SplitLinesReveal
-                  immediate
-                  lines={[
-                    "LED lighting fixtures for",
-                    <span key="infra" className="text-brand">
-                      industrial & infrastructure use.
-                    </span>,
-                  ]}
-                />
-              }
-              description="Five precision fixture families organised by catalogue series. Select any category to search models, review available specifications, and send a B2B enquiry."
-            />
+    <section id="product-listings" aria-labelledby="product-listings-title" className={styles.portfolio}>
+      <div className="container-dss">
+        <Breadcrumbs items={breadcrumbs} />
+        <div className="mt-6 grid grid-cols-1 gap-5 lg:mt-8 lg:grid-cols-[minmax(0,1fr)_minmax(19rem,26rem)] lg:items-end lg:gap-10">
+          <div>
+            <h2 id="product-listings-title" className="text-h2 text-navy">
+              Explore our <span className="text-brand">LED fixture range</span>
+            </h2>
+            <p className="mt-3 max-w-[60ch] text-lead text-body">
+              Select a fixture category to browse its products and open an enquiry form for any listing.
+            </p>
           </div>
+          <form
+            action="/products#selected-fixtures"
+            method="get"
+            role="search"
+            aria-label="Fixture catalogue"
+            className="rounded-[24px] border border-line bg-white/90 p-3.5 shadow-[0_15px_35px_-30px_rgba(3,69,184,0.7)] sm:p-4"
+          >
+            <label htmlFor="catalogue-search" className="block ps-1 font-display text-[15px] font-extrabold text-navy">
+              Find a fixture
+            </label>
+            <div className="mt-2 flex min-w-0 items-center gap-1 rounded-full border border-line bg-mist p-1 focus-within:border-royal focus-within:ring-2 focus-within:ring-ocean/20">
+              <input
+                key={query}
+                id="catalogue-search"
+                name="q"
+                type="search"
+                maxLength={120}
+                defaultValue={query}
+                placeholder="Model or fixture type"
+                className="min-w-0 flex-1 bg-transparent ps-2.5 text-sm text-navy outline-none placeholder:text-mute sm:ps-3.5"
+              />
+              <button
+                type="submit"
+                className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full bg-royal px-3 text-sm font-bold text-white transition-colors hover:bg-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal"
+              >
+                <Search className="size-4" aria-hidden="true" />
+                Search
+              </button>
+            </div>
+          </form>
         </div>
-      </section>
 
-      <section className="container-dss pb-10 lg:pb-16">
-        <ul className="flex flex-col gap-8 lg:gap-10">
-          {categories.map((category, index) => {
-            const reverse = index % 2 === 1;
-            const count = getProductsByCategory(category.slug).length;
-            return (
-              <li key={category.slug}>
-                <Reveal variant={reverse ? "right" : "left"}>
-                  <Link
-                    href={categoryHref(category.slug)}
-                    className="group grid items-center gap-8 rounded-[44px] border border-line/80 bg-white p-5 transition-all duration-700 hover:border-cyan/45 hover:shadow-[0_42px_84px_-44px_rgba(3,69,184,0.38)] sm:p-8 lg:grid-cols-12 lg:gap-12 lg:p-10"
-                  >
-                    <div className={`relative lg:col-span-6 ${reverse ? "lg:order-2" : ""}`}>
-                      <div className={`bg-surface-lens aspect-[16/11] overflow-hidden ${shapes[index]}`}>
-                        <img
-                          src={category.image}
-                          alt={category.imageAlt}
-                          loading="lazy"
-                          decoding="async"
-                          className="blend-fixture h-full w-full object-contain p-8 transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5 group-hover:scale-[1.06] lg:p-12"
-                        />
-                      </div>
-                      <NotchCorner corner="bottom-right" fill="#ffffff" fillet={24}>
-                        <span className="inline-flex size-14 items-center justify-center rounded-full bg-navy text-white transition-all duration-500 group-hover:rotate-45 group-hover:bg-brand">
-                          <ArrowUpRight className="size-5 text-cyan group-hover:text-white" aria-hidden="true" />
-                        </span>
-                      </NotchCorner>
-                    </div>
+        <div className="section-content grid grid-cols-1 items-start gap-5 md:grid-cols-[clamp(12rem,23vw,18rem)_minmax(0,1fr)] lg:gap-7">
+          <nav
+            aria-labelledby="fixture-categories-title"
+            className="rounded-[24px] border border-line bg-white p-3.5 md:sticky md:top-[88px] lg:p-4"
+          >
+            <h3 id="fixture-categories-title" className="px-2 pb-2 font-display text-base font-extrabold text-navy">
+              Fixture categories
+            </h3>
+            <ul className="grid gap-1.5">
+              {categories.map((item) => {
+                const selected = !query && item.slug === category.slug;
 
-                    <div className={`px-2 lg:col-span-6 ${reverse ? "lg:order-1" : ""}`}>
-                      <span className="inline-flex items-center gap-2 rounded-full bg-mist px-4 py-1.5 font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-royal">
-                        {String(index + 1).padStart(2, "0")} · {count} LISTINGS
-                      </span>
-                      <h2 className="mt-5 text-h2 transition-colors duration-300 group-hover:text-royal">
-                        {category.name}
-                      </h2>
-                      <p className="mt-4 max-w-[48ch] text-lead">{category.intro}</p>
-                      <div className="mt-6 flex flex-wrap gap-2">
-                        {category.series.map((s) => (
-                          <span
-                            key={s.id}
-                            className="rounded-full border border-line bg-mist/65 px-3.5 py-1.5 text-[12.5px] font-medium text-navy"
-                          >
-                            {s.label}
-                          </span>
-                        ))}
-                      </div>
-                      <span className="mt-8 inline-flex items-center gap-2 rounded-full bg-mist px-5 py-2.5 font-sans text-[14px] font-bold text-navy transition-colors duration-300 group-hover:bg-navy group-hover:text-white">
-                        Explore {category.name}
-                        <ArrowUpRight className="size-4 text-cyan" aria-hidden="true" />
-                      </span>
-                    </div>
-                  </Link>
-                </Reveal>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-    </>
+                return (
+                  <li key={item.slug}>
+                    <Link
+                      href={`/products?category=${item.slug}`}
+                      scroll={false}
+                      aria-current={selected ? "true" : undefined}
+                      className={`flex min-h-11 items-center justify-between gap-2 rounded-2xl px-3 py-2.5 text-sm font-semibold leading-snug transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal ${
+                        selected ? "bg-royal text-white" : "bg-mist/65 text-navy hover:bg-haze"
+                      }`}
+                    >
+                      <span>{item.name}</span>
+                      <ChevronRight className="size-4 shrink-0" aria-hidden="true" />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <section id="selected-fixtures" aria-labelledby="selected-fixtures-title" className="min-w-0">
+            <div className="rounded-[24px] border border-line bg-white/90 px-4 py-4 sm:px-5" aria-live="polite">
+              <h2 id="selected-fixtures-title" className="text-h3 text-navy [overflow-wrap:anywhere]">
+                {query ? <>Search results for &ldquo;{query}&rdquo;</> : category.name}
+              </h2>
+              <p className="mt-1.5 text-sm text-body">
+                {listings.length} {listings.length === 1 ? "product" : "products"}{query ? " found." : ""}
+              </p>
+            </div>
+
+            {listings.length ? (
+              <ul aria-label="Products" className="mt-4 grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
+                {listings.map((product, index) => (
+                  <li key={product.slug} className="min-w-0 rounded-[24px] border border-line bg-white p-3 sm:p-4">
+                    <ProductCard
+                      product={product}
+                      index={index}
+                      enquiryAction={
+                        <button
+                          type="button"
+                          aria-haspopup="dialog"
+                          aria-label={`Enquire about ${product.title}`}
+                          onClick={() => setEnquiryProduct(product)}
+                          className={buttonClass({ size: "sm", className: "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal" })}
+                        >
+                          Enquire Now
+                        </button>
+                      }
+                    />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-4 rounded-[24px] border border-line bg-white p-5 text-body sm:p-6">
+                Try a category such as street, solar or flood, or a model number such as SL-511.
+              </p>
+            )}
+            {query && (
+              <ButtonLink href="/products#selected-fixtures" variant="secondary" className="mt-5">
+                Browse all products
+              </ButtonLink>
+            )}
+          </section>
+        </div>
+      </div>
+
+      {enquiryProduct && <ProductEnquiryDialog product={enquiryProduct} onClose={() => setEnquiryProduct(null)} />}
+    </section>
   );
 }

@@ -21,7 +21,7 @@ export function Footer() {
         aria-hidden="true"
         viewBox="0 0 1440 120"
         preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[clamp(64px,7.2vw,118px)] w-full"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[var(--footer-wave-height)] w-full"
       >
         <defs>
           <linearGradient id="footerWaveFill" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -89,7 +89,7 @@ export function Footer() {
       {/* Lower footer surface matching the wave bottom edge with zero seam */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 top-[calc(clamp(64px,7.2vw,118px)-2px)]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 top-[calc(var(--footer-wave-height)-2px)]"
         style={{
           backgroundImage:
             "radial-gradient(circle at 92% 84%, rgba(0, 128, 255, 0.22), transparent 44%), linear-gradient(180deg, rgba(2, 2, 36, 0) 0%, rgba(2, 2, 34, 0.48) 100%), linear-gradient(90deg, #060452 0%, #08076a 32%, #0a0b75 56%, #06065c 82%, #040347 100%)",
@@ -199,27 +199,34 @@ export function Footer() {
               </div>
             </div>
 
-            <div className="border-t border-white/12 py-3">
-              <a
-                href={company.phone.href}
-                className="inline-flex items-center gap-3.5 text-[13.5px] font-semibold text-white transition-colors hover:text-[#25d3ff]"
-              >
-                <Phone className="size-[17px] shrink-0 text-[#00c4ff]" aria-hidden="true" />
-                <span>{company.phone.display}</span>
-              </a>
+            <div className="flex items-start gap-3.5 border-t border-white/12 py-3">
+              <Phone className="mt-0.5 size-[17px] shrink-0 text-[#00c4ff]" aria-hidden="true" />
+              <ul aria-label="Phone numbers" className="grid gap-1.5 text-[13.5px] font-semibold text-white">
+                {company.officePhones.map(({ href, display }) => (
+                  <li key={href}>
+                    <a href={href} className="transition-colors hover:text-[#25d3ff]">{display}</a>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            <div className="border-t border-white/12 pt-3">
-              <Link
-                href="/contact#business-enquiry"
-                className="group inline-flex items-center gap-3.5 text-[13.5px] font-semibold text-white transition-colors hover:text-[#25d3ff]"
+            <div className="grid gap-2.5 border-t border-white/12 pt-3 text-[13.5px] font-semibold text-white">
+              <a
+                href={`mailto:${company.email}`}
+                className="inline-flex min-w-0 items-center gap-3.5 transition-colors hover:text-[#25d3ff]"
               >
                 <Mail className="size-[17px] shrink-0 text-[#00c4ff]" aria-hidden="true" />
-                <span>Send an enquiry</span>
+                <span className="wrap-anywhere">{company.email}</span>
+              </a>
+              <Link
+                href="/contact#business-enquiry"
+                className="group inline-flex items-center gap-3.5 transition-colors hover:text-[#25d3ff]"
+              >
                 <ArrowUpRight
-                  className="size-4 text-[#00c4ff] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  className="size-[17px] shrink-0 text-[#00c4ff] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
+                <span>Send an enquiry</span>
               </Link>
             </div>
           </StaggerArcItem>

@@ -22,6 +22,8 @@ ASSETS = {
     'dob-linear-series': 402, 'dob-hybrid-series': 404,
     'factory': 35, 'diecast': 11, 'cnc': 10, 'powder-coating': 12,
     'inspection': 15,
+    'manufacturing/power-press': 13, 'manufacturing/drilling': 8,
+    'manufacturing/special-purpose-machines': 31, 'manufacturing/vmc-detail': 14,
     'industries/roads': 125, 'industries/industrial': 302,
     'industries/warehouse': 419, 'industries/sports': 408,
     'industries/commercial': 324, 'industries/public': 151,
@@ -41,7 +43,7 @@ def main():
             canvas.paste(image, (0, 0), mask)
             image = canvas
         # Consistent breathing room for the product cards and hero stage.
-        if name not in {'factory', 'diecast', 'cnc', 'powder-coating', 'inspection'} and not name.startswith('industries/'):
+        if name not in {'factory', 'diecast', 'cnc', 'powder-coating', 'inspection'} and not name.startswith(('industries/', 'manufacturing/')):
             canvas = Image.new('RGB', (image.width + 40, image.height + 40), 'white')
             canvas.paste(image, (20, 20))
             image = canvas

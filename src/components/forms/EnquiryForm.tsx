@@ -14,6 +14,8 @@ type Props = {
   defaultCategory?: string;
   defaultModel?: string;
   shape?: "leaf" | "flip";
+  compact?: boolean;
+  hidePreviewNotice?: boolean;
 };
 
 type Values = {
@@ -80,6 +82,8 @@ export function EnquiryForm({
   defaultCategory = "",
   defaultModel = "",
   shape = "leaf",
+  compact = false,
+  hidePreviewNotice = false,
 }: Props) {
   const initial: Values = {
     fullName: "",
@@ -132,25 +136,27 @@ export function EnquiryForm({
       onSubmit={onSubmit}
       noValidate
       aria-labelledby={`${id}-title`}
-      className={`scroll-mt-32 border border-ocean/15 bg-mist/80 p-7 sm:p-10 lg:p-12 ${
-        shape === "leaf" ? "shape-leaf-md" : "shape-leaf-md-flip"
-      }`}
+      className={compact
+        ? "bg-mist p-5 sm:p-7"
+        : `scroll-mt-32 border border-ocean/15 bg-mist/80 p-7 sm:p-10 lg:p-12 ${shape === "leaf" ? "shape-leaf-md" : "shape-leaf-md-flip"}`}
     >
       <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1 font-sans text-[11px] font-bold uppercase tracking-[0.16em] text-royal">
         <span className="size-1.5 rounded-full bg-cyan" aria-hidden="true" />
         {enquiryType === "product" ? "Model Quotation" : "Corporate & OEM"}
       </span>
-      <h2 id={`${id}-title`} className="mt-4 text-h3">
+      <h2 id={`${id}-title`} className={`mt-4 text-h3 ${compact ? "pr-8" : ""}`}>
         {title}
       </h2>
       <p className="mt-2.5 max-w-xl text-lead">{description}</p>
 
-      <p className="mt-3 text-[13px] text-mute">
-        This form is a preview only. To make an enquiry, call{" "}
-        <a href={company.phone.href} className="font-semibold text-royal underline">{company.phone.display}</a>.
-      </p>
+      {!hidePreviewNotice && (
+        <p className="mt-3 text-[13px] text-mute">
+          This form is a preview only. To make an enquiry, call{" "}
+          <a href={company.phone.href} className="font-semibold text-royal underline">{company.phone.display}</a>.
+        </p>
+      )}
 
-      <div className="mt-8 grid gap-5 sm:grid-cols-2">
+      <div className={`grid sm:grid-cols-2 ${compact ? "mt-5 gap-4" : "mt-8 gap-5"}`}>
         <Field id={`${id}-fullName`} label="Full name" error={errors.fullName}>
           <input
             id={`${id}-fullName`}
@@ -285,7 +291,7 @@ export function EnquiryForm({
         </Field>
       </div>
 
-      <div className="mt-8 flex flex-col gap-5">
+      <div className={`flex flex-col gap-5 ${compact ? "mt-5" : "mt-8"}`}>
         <div>
           <button type="submit" className={buttonClass({ variant: "gradient" })}>
             Preview enquiry

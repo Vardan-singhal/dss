@@ -41,7 +41,6 @@ const fixtures = applications.map((application) => {
   return {
     ...category,
     ...application,
-    cutout: category.image.replace("/images/", "/images/portfolio/").replace(/\.jpg$/, ".webp"),
   };
 });
 

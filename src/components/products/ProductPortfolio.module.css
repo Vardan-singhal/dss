@@ -1,0 +1,6 @@
+.portfolio {
+  padding-block: clamp(1.5rem, 2.6vw, 2.5rem) clamp(2.5rem, 4.5vw, 4rem);
+  background:
+    radial-gradient(ellipse at 90% 12%, #dcefff 0%, transparent 58%),
+    linear-gradient(180deg, #f8fbff 0%, #fff 72%);
+}

@@ -1,95 +1,13 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Cpu, Drill, Droplet, Factory, FlaskConical, Layers, Settings, ShieldCheck, SprayCan, Wrench } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { manufacturingShowcase as capabilities } from "@/lib/manufacturing";
 import { PRECISE_EASE } from "../ui/MotionPrimitives";
 import styles from "./ManufacturingShowcase.module.css";
-
-export const capabilities = [
-  {
-    name: "Pressure Die Casting",
-    Icon: Factory,
-    tag: "Forming",
-    description:
-      "Pressure die casting of ADC-12 aluminium components, forming the structural housings and thermal fin geometry of DSS LED fixtures.",
-    image: "/images/diecast.jpg",
-  },
-  {
-    name: "VMC & CNC Machining",
-    Icon: Cpu,
-    tag: "Precision",
-    description:
-      "Vertical machining centre and CNC operations engineered for accurate seating faces, tolerances and repeatable fixture interfaces.",
-    image: "/images/cnc.jpg",
-  },
-  {
-    name: "Tool Room",
-    Icon: Wrench,
-    tag: "Tooling",
-    description:
-      "In-house tool room supporting die upkeep, holding fixtures and dedicated machining tooling across production runs.",
-    image: "/images/cnc.jpg",
-  },
-  {
-    name: "Powder Coating",
-    Icon: SprayCan,
-    tag: "Surface",
-    description:
-      "Controlled powder-coated surface finishing delivering consistent colour depth and protective coverage for outdoor luminaires.",
-    image: "/images/powder-coating.jpg",
-  },
-  {
-    name: "Power Press",
-    Icon: Layers,
-    tag: "Forming",
-    description:
-      "Dedicated power press infrastructure for pressed, blanked and formed brackets and ancillary sheet-metal parts.",
-    image: "/images/factory.jpg",
-  },
-  {
-    name: "Drilling & Tapping",
-    Icon: Drill,
-    tag: "Machining",
-    description:
-      "Repeatable drilling and tapping operations preparing housings for stainless-steel fasteners, mounting clamps and cable glands.",
-    image: "/images/cnc.jpg",
-  },
-  {
-    name: "Special Purpose Machines",
-    Icon: Settings,
-    tag: "Automation",
-    description:
-      "Special purpose machines (SPM) tailored around dedicated repetitive operations for fixture-component consistency.",
-    image: "/images/diecast.jpg",
-  },
-  {
-    name: "Pre-treatment",
-    Icon: Droplet,
-    tag: "Surface",
-    description:
-      "Multi-stage surface preparation processes conditioning die-cast aluminium parts prior to protective coating application.",
-    image: "/images/powder-coating.jpg",
-  },
-  {
-    name: "Research & Development",
-    Icon: FlaskConical,
-    tag: "Engineering",
-    description:
-      "In-house research and development focused on practical fixture architectures, die design and housing refinements.",
-    image: "/images/inspection.jpg",
-  },
-  {
-    name: "Product Inspection",
-    Icon: ShieldCheck,
-    tag: "Verification",
-    description:
-      "Structured component and finished-fixture inspection checking dimensional accuracy, finish and build readiness.",
-    image: "/images/inspection.jpg",
-  },
-];
 
 function Waves() {
   return (
