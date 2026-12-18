@@ -313,7 +313,7 @@
   filter: drop-shadow(0 12px 11px #010a15ad) drop-shadow(-2px 1px 9px #0088d438);
 }
 
-.cutout[data-model="sl-511"] img {
+.cutout[data-model="dss-sl-40"] img {
   rotate: 18deg;
   transform-origin: 48% 93%;
   scale: .94;

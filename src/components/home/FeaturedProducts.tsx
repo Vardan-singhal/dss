@@ -10,12 +10,12 @@ import styles from "./FeaturedProducts.module.css";
 import pillStyles from "./HomeSectionPill.module.css";
 
 const featured = [
-  { slug: "sl-511", label: "LED Street Light Fixtures", Icon: UtilityPole, cutout: "/images/featured-products/sl-511.webp", scene: "/images/featured-products/night-highway.webp" },
-  { slug: "standard-street", label: "Standard Street Light Fixtures", Icon: LampWallUp, cutout: "/images/featured-products/standard-street.webp", scene: "/images/featured-products/city-street.webp" },
-  { slug: "ssl-series", label: "Solar Street Light Fixtures", Icon: Sun, cutout: "/images/portfolio/solar-street-light.webp", scene: "/images/industries/public.webp" },
-  { slug: "gm-series", label: "LED Flood Light Fixtures", Icon: RectangleHorizontal, cutout: "/images/featured-products/gm-series.webp", scene: "/images/portfolio/commercial-facade.webp" },
-  { slug: "highbay-fixtures", label: "Highbay Light Fixtures", Icon: Layers, cutout: "/images/portfolio/highbay.webp", scene: "/images/industries/warehouse.webp" },
-  { slug: "cob-track-fixtures", label: "COB / Track Light Fixtures", Icon: Spotlight, cutout: "/images/portfolio/cob-track.webp", scene: "/images/portfolio/retail-interior.webp" },
+  { slug: "dss-sl-40", label: "LED Street Light Fixtures", Icon: UtilityPole, scene: "/images/featured-products/night-highway.webp" },
+  { slug: "dss-sl-40f", label: "Standard Street Light Fixtures", Icon: LampWallUp, scene: "/images/featured-products/city-street.webp" },
+  { slug: "dss-ssl-501", label: "Solar Street Light Fixtures", Icon: Sun, scene: "/images/industries/public.webp" },
+  { slug: "dss-fl-gm30", label: "LED Flood Light Fixtures", Icon: RectangleHorizontal, scene: "/images/portfolio/commercial-facade.webp" },
+  { slug: "dss-hb-100-pc-lens", label: "Highbay Light Fixtures", Icon: Layers, scene: "/images/industries/warehouse.webp" },
+  { slug: "dss-c-50-clamp", label: "COB / Track Light Fixtures", Icon: Spotlight, scene: "/images/portfolio/retail-interior.webp" },
 ].map((entry) => {
   const product = products.find(({ slug }) => slug === entry.slug)!;
   return { ...entry, product, category: getCategory(product.category)! };
@@ -76,7 +76,7 @@ export function FeaturedProducts() {
   const positionY = useMotionValue(0);
   const x = useSpring(positionX, { stiffness: 108, damping: 24 });
   const y = useSpring(positionY, { stiffness: 108, damping: 24 });
-  const { product, category, cutout, scene } = featured[selected];
+  const { product, category, scene } = featured[selected];
   const duration = reduced ? 0 : 0.62;
   const entrance = reduced ? "still" : entered ? "visible" : "hidden";
   const specs = [
@@ -200,7 +200,7 @@ export function FeaturedProducts() {
                   exit={{ opacity: 0, y: reduced ? 0 : -9 }}
                   transition={{ duration, ease }}
                 >
-                  <Image src={cutout} alt={product.imageAlt} fill sizes="(max-width: 759px) 72vw, 33vw" loading={selected === 0 ? "lazy" : "eager"} />
+                  <Image src={`/images/featured-products/${product.slug}-transparent.webp`} alt={product.imageAlt} fill sizes="(max-width: 759px) 72vw, 33vw" loading={selected === 0 ? "lazy" : "eager"} />
                 </motion.div>
               </AnimatePresence>
             </motion.div>

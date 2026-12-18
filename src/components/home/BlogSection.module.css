@@ -1,4 +1,4 @@
-﻿.section {
+.section {
   --header-height: 80px;
   --gutter: clamp(30px, 6vw, 108px);
   --navy: #0d1058;
@@ -148,11 +148,15 @@
 }
 .visual[data-category="Engineering"] .image { inset-inline: 7%; }
 .visual[data-category="Engineering"] img {
-  object-position: center 43%;
+  object-fit: contain;
+  padding: 10px;
+  mix-blend-mode: multiply;
 }
 .visual[data-category="Applications"] .image { inset-inline: 12%; }
 .visual[data-category="Applications"] img {
-  object-position: center 41%;
+  object-fit: contain;
+  padding: 10px;
+  mix-blend-mode: multiply;
 }
 
 @media (hover: hover) {

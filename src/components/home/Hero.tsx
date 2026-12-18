@@ -8,19 +8,19 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 
 const banners = [
   {
-    src: "/banners/hero-1.webp",
+    src: "/banners/hero%201.webp",
     title: "Engineered for brighter spaces",
     alt: "Engineered for Brighter Spaces. LED fixture solutions for industrial and infrastructure applications, with in-house manufacturing, pressure die casting and IP66 protection.",
     href: "/products",
   },
   {
-    src: "/banners/hero-2.webp",
+    src: "/banners/hero%202.webp",
     title: "LED street light fixtures",
     alt: "LED Street Light Fixtures. Reliable lighting for roads and highways, featuring a street light fixture and its finned aluminium housing.",
     href: "/products/led-street-lights",
   },
   {
-    src: "/banners/hero-3.webp",
+    src: "/banners/hero%203.webp",
     title: "LED flood light fixtures",
     alt: "LED Flood Light Fixtures. Powerful illumination for large areas, featuring an LED flood light outside an industrial facility.",
     href: "/products/led-flood-lights",

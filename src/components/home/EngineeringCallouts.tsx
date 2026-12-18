@@ -162,7 +162,7 @@ export function EngineeringCallouts() {
             className="pointer-events-none absolute left-[32%] top-[10%] h-[80%] w-[36%] will-change-transform"
           >
             <img
-              src="/images/flood-light.webp"
+              src="/products/LED%20Flood%20Lights/5.webp"
               alt="DSS LED flood light fixture with die-cast housing, cooling fins, toughened lens and mounting bracket"
               loading="lazy"
               decoding="async"
@@ -266,7 +266,7 @@ export function EngineeringCallouts() {
         <div className="section-content lg:hidden">
           <div className="bg-surface-aura mx-auto flex aspect-square max-w-[320px] items-center justify-center rounded-full p-8 shadow-[0_28px_60px_-34px_rgba(16,8,120,0.28)]">
             <img
-              src="/images/flood-light.webp"
+              src="/products/LED%20Flood%20Lights/5.webp"
               alt="DSS LED flood light fixture"
               loading="lazy"
               className="blend-fixture h-full w-full object-contain"

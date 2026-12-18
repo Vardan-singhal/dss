@@ -82,7 +82,7 @@ export default async function ProductDetailPage({ params }: Params) {
 
         <div className="mt-6 grid items-start gap-8 lg:mt-8 lg:grid-cols-12 lg:gap-12">
           <Reveal variant="scale" className="lg:col-span-7">
-            <ProductGallery images={[{ src: product.image, alt: product.imageAlt }]} />
+            <ProductGallery images={product.gallery ?? [{ src: product.image, alt: product.imageAlt }]} />
             <p className="mt-4 pl-2 text-[12.5px] text-mute">
               Additional front, rear and side views will be published directly from the official DSS catalogue where
               available.

@@ -12,30 +12,35 @@ import pillStyles from "./HomeSectionPill.module.css";
 const applications = [
   {
     slug: "led-street-lights", title: "Urban Roads & Highways", titleLines: ["LED Street", "Light Fixtures"],
+    cutout: "/images/featured-products/dss-sl-40f-transparent.webp",
     scene: "/new%20images/LED-street-light-fixtures-poster.webp", alt: "Illuminated urban highway interchange at night",
     ProductIcon: UtilityPole, ApplicationIcon: Route,
   },
   {
     slug: "led-flood-lights", title: "Commercial Exteriors", titleLines: ["LED Flood", "Light Fixtures"],
+    cutout: "/images/featured-products/dss-fl-gm30-transparent.webp",
     scene: "/new%20images/LED-flood-light-fixtures-poster.webp", alt: "Wall-mounted floodlights illuminating a commercial building exterior at night",
     ProductIcon: LampWallUp, ApplicationIcon: Building2,
   },
   {
     slug: "solar-street-lights", title: "Outdoor Roads & Pathways", titleLines: ["Solar Street", "Light Fixtures"],
+    cutout: "/images/featured-products/dss-ssl-501-transparent.webp",
     scene: "/new%20images/Solar-street-light-fixtures-poster.webp", alt: "Solar-powered streetlights illuminating a tree-lined road at dusk",
     ProductIcon: Sun, ApplicationIcon: Sun,
   },
   {
     slug: "highbay-lights", title: "Warehouses & Factories", titleLines: ["Highbay", "Light Fixtures"],
+    cutout: "/images/featured-products/dss-hb-100-pc-lens-transparent.webp",
     scene: "/new%20images/Highbay-light-fixtures-poster.webp", alt: "Suspended highbay lights illuminating a steel-frame warehouse",
     ProductIcon: LampCeiling, ApplicationIcon: Warehouse,
   },
   {
     slug: "cob-track-lights", title: "Commercial Interiors", titleLines: ["COB/Track", "Light Fixtures"],
+    cutout: "/images/featured-products/dss-c-50-clamp-transparent.webp",
     scene: "/new%20images/COB-Track-light-fixtures-poster.webp", alt: "Ceiling-mounted track spotlights illuminating wooden display shelves",
     ProductIcon: Spotlight, ApplicationIcon: Store,
   },
-] satisfies { slug: CategorySlug; title: string; titleLines: string[]; scene: string; alt: string; ProductIcon: typeof Route; ApplicationIcon: typeof Route }[];
+] satisfies { slug: CategorySlug; title: string; titleLines: string[]; cutout: string; scene: string; alt: string; ProductIcon: typeof Route; ApplicationIcon: typeof Route }[];
 
 const fixtures = applications.map((application) => {
   const category = categories.find(({ slug }) => slug === application.slug)!;
