@@ -60,14 +60,14 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full">
       <div className="relative w-full">
         <div
-          className={`relative flex h-16 items-center justify-between gap-3 border-b px-4 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:h-[68px] lg:gap-4 lg:px-6 ${
+          className={`relative grid h-28 grid-cols-[auto_minmax(0,1fr)_auto] grid-rows-[44px_40px] items-center gap-x-2 gap-y-2 border-b px-3 py-2 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:flex sm:h-16 sm:justify-between sm:gap-3 sm:px-4 sm:py-0 lg:h-[68px] lg:gap-4 lg:px-6 ${
             scrolled || mega || mobileOpen
               ? "border-ocean/20 bg-white/94 shadow-[0_22px_50px_-24px_rgba(16,8,120,0.36)] backdrop-blur-xl"
               : "border-line/85 bg-white/88 shadow-[0_12px_32px_-26px_rgba(16,8,120,0.28)] backdrop-blur-md"
           }`}
         >
           <Link href="/" aria-label="DSS home" onClick={closeAll} className="inline-flex shrink-0 items-center">
-            <Logo className="!top-0 [&_img]:w-28 sm:[&_img]:w-32 lg:[&_img]:w-36" />
+            <Logo className="!top-0 [&_img]:w-24 min-[360px]:[&_img]:w-28 sm:[&_img]:w-32 lg:[&_img]:w-36" />
           </Link>
 
           <nav
@@ -136,27 +136,13 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="flex min-w-0 items-center gap-2">
-            <form action="/products" method="get" role="search" aria-label="Search products" onSubmit={closeAll} className="flex h-10 min-w-0 w-36 items-center rounded-full border border-line bg-mist/70 transition-shadow focus-within:border-ocean focus-within:ring-2 focus-within:ring-cyan/20 sm:w-48 xl:w-40 2xl:w-52">
-              <label htmlFor="navbar-search" className="sr-only">Search products or model numbers</label>
-              <input
-                id="navbar-search"
-                name="q"
-                type="search"
-                placeholder="Search products..."
-                maxLength={120}
-                className="h-full min-w-0 flex-1 rounded-l-full bg-transparent pl-3 text-sm text-navy outline-none placeholder:text-mute"
-              />
-              <button type="submit" aria-label="Search" className="mr-1 inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-brand text-white transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean">
-                <Search className="size-4" aria-hidden="true" />
-              </button>
-            </form>
+          <div className="contents sm:flex sm:min-w-0 sm:items-center sm:gap-2">
             <ButtonLink
               href="/contact#business-enquiry"
               size="sm"
               variant="gradient"
               arrow
-              className="hidden md:inline-flex"
+              className="shrink-0 max-sm:justify-self-end max-sm:!px-3 max-sm:!text-[13px] max-sm:[&>span[aria-hidden]]:hidden"
               onClick={closeAll}
             >
               Request a Quote
@@ -171,6 +157,20 @@ export function Header() {
             >
               {mobileOpen ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
             </button>
+            <form action="/products" method="get" role="search" aria-label="Search products" onSubmit={closeAll} className="col-span-3 flex h-10 w-full min-w-0 items-center rounded-full border border-line bg-mist/70 transition-shadow focus-within:border-ocean focus-within:ring-2 focus-within:ring-cyan/20 sm:order-first sm:w-48 xl:w-40 2xl:w-52">
+              <label htmlFor="navbar-search" className="sr-only">Search products or model numbers</label>
+              <input
+                id="navbar-search"
+                name="q"
+                type="search"
+                placeholder="Search products..."
+                maxLength={120}
+                className="h-full min-w-0 flex-1 rounded-l-full bg-transparent pl-3 text-sm text-navy outline-none placeholder:text-mute"
+              />
+              <button type="submit" aria-label="Search" className="mr-1 inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-brand text-white transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean">
+                <Search className="size-4" aria-hidden="true" />
+              </button>
+            </form>
           </div>
         </div>
 
@@ -184,7 +184,7 @@ export function Header() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.97 }}
               transition={{ duration: 0.35, ease: PRECISE_EASE }}
-              className="absolute inset-x-4 top-full mt-2 max-h-[calc(100dvh-84px)] overflow-y-auto overscroll-contain rounded-[36px] border border-ocean/20 bg-white/98 p-5 shadow-[0_36px_72px_-28px_rgba(16,8,120,0.4)] backdrop-blur-xl xl:hidden"
+              className="absolute inset-x-4 top-full mt-2 max-h-[calc(100dvh-132px)] overflow-y-auto overscroll-contain rounded-[36px] border border-ocean/20 bg-white/98 p-5 shadow-[0_36px_72px_-28px_rgba(16,8,120,0.4)] backdrop-blur-xl sm:max-h-[calc(100dvh-84px)] xl:hidden"
             >
               <nav aria-label="Mobile">
                 <ul className="flex flex-col gap-2">

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Download, Droplet, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { Logo } from "./Logo";
 import { FooterNewsletter } from "./FooterNewsletter";
-import { StaggerArc, StaggerArcItem } from "../ui/MotionPrimitives";
+import { ScrollToTopButton, StaggerArc, StaggerArcItem } from "../ui/MotionPrimitives";
 import { categories, categoryHref } from "@/lib/products";
 import { company, mainNav } from "@/lib/site";
 import styles from "./Footer.module.css";
@@ -270,16 +270,14 @@ export function Footer() {
           className="mt-7 h-px w-full bg-gradient-to-r from-white/5 via-white/25 to-white/5"
         />
 
-        <div className="flex flex-col items-center justify-between gap-3 pt-5 text-center text-[13px] text-white/75 md:flex-row md:text-left">
-          <p>
+        <div className="grid grid-cols-[1fr_auto] items-center gap-3 pt-3 text-center text-[13px] text-white/75 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto] lg:pt-5 lg:text-left">
+          <p className="order-3 col-span-2 whitespace-nowrap text-[clamp(9px,2.8vw,13px)] lg:order-none lg:col-span-1 lg:whitespace-normal lg:text-[13px]">
             © {year} {company.legalName} ({company.shortName}). All rights reserved.
           </p>
-          <div className="flex items-center justify-center">
-            <Link href="/privacy" className="transition-colors hover:text-[#25d3ff]">
-              Privacy Policy
-            </Link>
-          </div>
-          <p className="md:text-right">
+          <Link href="/privacy" className="order-1 justify-self-end transition-colors hover:text-[#25d3ff] lg:order-none lg:justify-self-center">
+            Privacy Policy
+          </Link>
+          <p className="order-4 col-span-2 lg:order-none lg:col-span-1 lg:text-right">
             Designed and Developed by{" "}
             <a
               href="https://www.arkatechnovation.com/"
@@ -288,6 +286,9 @@ export function Footer() {
               Arka Technovation Pvt Ltd
             </a>
           </p>
+          <div className="order-2 size-12 lg:order-none">
+            <ScrollToTopButton />
+          </div>
         </div>
       </div>
     </footer>

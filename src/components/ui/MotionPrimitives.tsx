@@ -15,7 +15,7 @@ import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "re
 
 export const PRECISE_EASE = [0.22, 1, 0.36, 1] as const;
 
-/** Floating bottom-right scroll-to-top arrow button visible when scrolled completely to the bottom. */
+/** Scroll-to-top arrow button visible when scrolled completely to the bottom. */
 export function ScrollToTopButton() {
   const pathname = usePathname();
   const [visible, setVisible] = useState(false);
@@ -55,7 +55,7 @@ export function ScrollToTopButton() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 16, scale: 0.85 }}
           transition={{ duration: 0.28, ease: PRECISE_EASE }}
-          className="fixed bottom-7 right-6 z-40 inline-flex size-12 items-center justify-center rounded-full border border-ocean/25 bg-white/95 text-navy shadow-[0_18px_40px_-14px_rgba(16,8,120,0.45)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-navy hover:bg-navy hover:text-white active:scale-95"
+          className="relative inline-flex size-12 items-center justify-center rounded-full border border-ocean/25 bg-white/95 text-navy shadow-[0_18px_40px_-14px_rgba(16,8,120,0.45)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-navy hover:bg-navy hover:text-white active:scale-95"
         >
           <ArrowUp className="size-5" strokeWidth={2.25} aria-hidden="true" />
         </motion.button>

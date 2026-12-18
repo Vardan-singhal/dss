@@ -305,6 +305,12 @@
     overflow-x: clip;
   }
 
+  @media (max-width: 639px) {
+    html {
+      scroll-padding-top: 128px;
+    }
+  }
+
   body {
     @apply bg-white font-sans text-[clamp(14px,1.02vw,17px)] leading-[1.55] text-body;
     overflow-x: clip;
